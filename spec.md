@@ -203,6 +203,7 @@ GET    /metrics                → Kosten, Latenz, Durchsatz
 
 | Risiko | Gegenmaßnahme |
 |---|---|
+| lizard-llm ohne native Vision- oder JSON-Schema-Unterstützung | lizard-llm ist OpenAI-kompatibel (`http://127.0.0.1:8013/v1`); fehlende Fähigkeiten zeigen die Contract-Tests, Vision läuft dann offline über Ollama |
 | Zu wenig echte Daten | synthetischer Generator mit realistischen Layouts + Scan-Augmentierung |
 | OCR-Qualität bei Fotos | Vergleich mehrerer Parser, Fallback auf Vision-Modell für Seitenbild |
 | Scope-Creep (zu viele Dokumenttypen) | strikt 2 Typen in v1 |
