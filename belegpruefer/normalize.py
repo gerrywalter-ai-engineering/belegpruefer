@@ -85,11 +85,13 @@ def parse_date(value: str | None, *, dayfirst: bool = True) -> date | None:
         return None
     v = value.strip().lower()
     m = re.search(r"(\d{4})-(\d{1,2})-(\d{1,2})", v)
-    slash = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", v)
+    slash = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", v) or re.search(r"\b(\d{1,2})[/-](\d{1,2})[/-](\d{2})\b", v)
     if m:
         y, mo, d = (int(x) for x in m.groups())
     elif slash:
         a, b, y = (int(x) for x in slash.groups())
+        if y < 100:  # two-digit year (US contracts: 7/1/98, 04-01-06)
+            y += 2000 if y < 50 else 1900
         first_is_day = a > 12 or (b <= 12 and dayfirst)
         d, mo = (a, b) if first_is_day else (b, a)
     else:

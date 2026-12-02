@@ -137,6 +137,9 @@ def field_guide(doc_type: DocType) -> str:
     return "\n".join(f"- {f}: {FIELD_GUIDE[f]}" for f in fields_for(doc_type))
 
 
+CONTRACT_CHUNK_CHARS = 12_000
+
+
 def chunk_blocks(blocks: list[Block], max_chars: int) -> list[list[Block]]:
     chunks: list[list[Block]] = [[]]
     size = 0
@@ -171,7 +174,10 @@ def extract(
 ) -> tuple[list[Claim], list[CallRecord]]:
     calls: list[CallRecord] = []
     window_chars = max(2000, (llm.context_window("extract") - max_tokens - 1500) * 3)
-    chunks = chunk_blocks(doc.blocks, min(window_chars, 60_000))
+    # Contracts go in sections: in one long prompt a small model overlooks the clauses near the end
+    # (governing law, liability, renewal), measured on real CUAD contracts.
+    limit = CONTRACT_CHUNK_CHARS if doc_type == "contract" else 60_000
+    chunks = chunk_blocks(doc.blocks, min(window_chars, limit))
     claims: list[Claim] = []
     for chunk in chunks:  # map
         out, rec = llm.structured("extract", _messages(doc_type, chunk), ExtractionOutput, max_tokens=max_tokens)

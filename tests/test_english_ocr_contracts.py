@@ -256,3 +256,14 @@ def test_model_risk_must_be_backed_by_its_quote() -> None:
     assert risk_plausible(flag("liability_capped_to_fees", "liability shall not exceed the fees paid"))
     assert not risk_plausible(flag("unilateral_price_adjustment", "this agreement may be amended in writing"))
     assert risk_plausible(flag("missing_dpa", "anything"))
+
+
+def test_two_digit_us_years_and_contract_sections() -> None:
+    from belegpruefer.pipeline.extraction import CONTRACT_CHUNK_CHARS, chunk_blocks
+    from belegpruefer.schemas import Block
+
+    assert parse_date("7/1/98", dayfirst=False) == date(1998, 7, 1)
+    assert parse_date("04-01-06", dayfirst=False) == date(2006, 4, 1)
+    assert parse_date("sort code 20-00-00") is None
+    blocks = [Block(id=i, page=1, bbox=(0, 0, 1, 1), text="x" * 500) for i in range(60)]
+    assert len(chunk_blocks(blocks, CONTRACT_CHUNK_CHARS)) == 3
