@@ -1,0 +1,180 @@
+{
+ "meta": {
+  "extractor": "oracle",
+  "profile": "-",
+  "split": "all",
+  "commit": "8cfcfb1",
+  "prompt_hash": "2d58ee30fad4",
+  "seconds": 0.2,
+  "options": {
+   "verifier": true,
+   "retry": true,
+   "model_risks": true,
+   "tau": 0.7
+  },
+  "errors": []
+ },
+ "metrics": {
+  "all": {
+   "docs": 200,
+   "field_precision": 1.0,
+   "field_recall": 1.0,
+   "field_f1": 1.0,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0
+  },
+  "invoice": {
+   "docs": 150,
+   "field_precision": 1.0,
+   "field_recall": 1.0,
+   "field_f1": 1.0,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0,
+   "error_detection_recall": 1.0,
+   "error_false_alarms": 0
+  },
+  "contract": {
+   "docs": 50,
+   "field_precision": 1.0,
+   "field_recall": 1.0,
+   "field_f1": 1.0,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0,
+   "risk_recall": 1.0,
+   "risk_false_alarms": 0
+  },
+  "per_field_f1": {
+   "auto_renewal": 1.0,
+   "contract_start": 1.0,
+   "currency": 1.0,
+   "dpa_present": 1.0,
+   "gross_total": 1.0,
+   "iban": 1.0,
+   "invoice_date": 1.0,
+   "invoice_number": 1.0,
+   "issuer_address": 1.0,
+   "issuer_name": 1.0,
+   "issuer_tax_number": 1.0,
+   "issuer_vat_id": 1.0,
+   "jurisdiction": 1.0,
+   "liability_cap": 1.0,
+   "line_item_net": 1.0,
+   "minimum_term": 1.0,
+   "net_total": 1.0,
+   "notice_period": 1.0,
+   "party": 1.0,
+   "payment_terms": 1.0,
+   "price_adjustment_clause": 1.0,
+   "price_amount": 1.0,
+   "price_interval": 1.0,
+   "recipient_address": 1.0,
+   "recipient_name": 1.0,
+   "renewal_period": 1.0,
+   "service_date": 1.0,
+   "term": 1.0,
+   "vat_amount": 1.0,
+   "vat_rate": 1.0
+  }
+ },
+ "worst": [
+  [
+   "con-0000",
+   0,
+   []
+  ],
+  [
+   "con-0001",
+   0,
+   []
+  ],
+  [
+   "con-0002",
+   0,
+   []
+  ],
+  [
+   "con-0003",
+   0,
+   []
+  ],
+  [
+   "con-0004",
+   0,
+   []
+  ],
+  [
+   "con-0005",
+   0,
+   []
+  ],
+  [
+   "con-0006",
+   0,
+   []
+  ],
+  [
+   "con-0007",
+   0,
+   []
+  ],
+  [
+   "con-0008",
+   0,
+   []
+  ],
+  [
+   "con-0009",
+   0,
+   []
+  ],
+  [
+   "con-0010",
+   0,
+   []
+  ],
+  [
+   "con-0011",
+   0,
+   []
+  ],
+  [
+   "con-0012",
+   0,
+   []
+  ],
+  [
+   "con-0013",
+   0,
+   []
+  ],
+  [
+   "con-0014",
+   0,
+   []
+  ]
+ ]
+}

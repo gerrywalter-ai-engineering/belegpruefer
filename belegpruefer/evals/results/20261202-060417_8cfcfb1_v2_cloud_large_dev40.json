@@ -1,0 +1,236 @@
+{
+ "meta": {
+  "extractor": "llm",
+  "profile": "cloud-large",
+  "split": "dev",
+  "commit": "8cfcfb1",
+  "prompt_hash": "2d58ee30fad4",
+  "seconds": 502.3,
+  "options": {
+   "verifier": true,
+   "retry": true,
+   "model_risks": true,
+   "tau": 0.7
+  },
+  "errors": []
+ },
+ "metrics": {
+  "all": {
+   "docs": 40,
+   "field_precision": 0.9907,
+   "field_recall": 0.9816,
+   "field_f1": 0.9861,
+   "evidence_precision": 0.9859,
+   "hallucination_rate": 0.0062,
+   "review_share": 0.0093,
+   "rejected_claims": 3,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.08633,
+   "cost_usd_per_doc": 0.002158,
+   "latency_ms_p50": 9358,
+   "latency_ms_p95": 36906,
+   "ece": 0.0593
+  },
+  "invoice": {
+   "docs": 30,
+   "field_precision": 0.9883,
+   "field_recall": 0.9768,
+   "field_f1": 0.9825,
+   "evidence_precision": 0.996,
+   "hallucination_rate": 0.0078,
+   "review_share": 0.0117,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.06296,
+   "cost_usd_per_doc": 0.002099,
+   "latency_ms_p50": 9781,
+   "latency_ms_p95": 36906,
+   "ece": 0.0578,
+   "error_detection_recall": 1.0,
+   "error_false_alarms": 0
+  },
+  "contract": {
+   "docs": 10,
+   "field_precision": 1.0,
+   "field_recall": 1.0,
+   "field_f1": 1.0,
+   "evidence_precision": 0.9478,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 3,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.02337,
+   "cost_usd_per_doc": 0.002337,
+   "latency_ms_p50": 7843,
+   "latency_ms_p95": 9797,
+   "ece": 0.0649,
+   "risk_recall": 1.0,
+   "risk_false_alarms": 0
+  },
+  "invoice_digital": {
+   "docs": 28,
+   "field_precision": 0.9875,
+   "field_recall": 0.9773,
+   "field_f1": 0.9823,
+   "evidence_precision": 0.9958,
+   "hallucination_rate": 0.0084,
+   "review_share": 0.0125,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.05973,
+   "cost_usd_per_doc": 0.002133,
+   "latency_ms_p50": 9625,
+   "latency_ms_p95": 36906,
+   "ece": 0.0567
+  },
+  "invoice_scan": {
+   "docs": 2,
+   "field_precision": 1.0,
+   "field_recall": 0.9697,
+   "field_f1": 0.9846,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.00323,
+   "cost_usd_per_doc": 0.001614,
+   "latency_ms_p50": 10436,
+   "latency_ms_p95": 10436,
+   "ece": 0.075
+  },
+  "per_field_f1": {
+   "auto_renewal": 1.0,
+   "contract_start": 1.0,
+   "currency": 0.947,
+   "dpa_present": 1.0,
+   "gross_total": 1.0,
+   "iban": 1.0,
+   "invoice_date": 1.0,
+   "invoice_number": 1.0,
+   "issuer_address": 0.967,
+   "issuer_name": 0.967,
+   "issuer_tax_number": 1.0,
+   "issuer_vat_id": 1.0,
+   "jurisdiction": 1.0,
+   "liability_cap": 1.0,
+   "line_item_net": 1.0,
+   "minimum_term": 1.0,
+   "net_total": 1.0,
+   "notice_period": 1.0,
+   "party": 1.0,
+   "payment_terms": 1.0,
+   "price_adjustment_clause": 1.0,
+   "price_amount": 1.0,
+   "price_interval": 1.0,
+   "recipient_address": 0.862,
+   "recipient_name": 0.949,
+   "renewal_period": 1.0,
+   "service_date": 1.0,
+   "term": 1.0,
+   "vat_amount": 1.0,
+   "vat_rate": 1.0
+  }
+ },
+ "worst": [
+  [
+   "inv-0035",
+   8,
+   [
+    "FP issuer_name='Striebitz GmbH & Co. KGaA'",
+    "FP issuer_address='Marlen-Caspar-Gasse 2-6, 80988 Stuttgart'",
+    "FP recipient_name='Drewes'",
+    "FP recipient_address='Mentzelplatz 6-8, 61565 Kleve'",
+    "FN issuer_name='Drewes'",
+    "FN issuer_address='Mentzelplatz 6-8, 61565 Kleve'"
+   ]
+  ],
+  [
+   "inv-0013",
+   2,
+   [
+    "FP recipient_address='Willibald-Schmidt-Gasse 46-79, 89513 Garmisch-Partenkirchen'",
+    "FN recipient_address='Willibald-Schmidt-Gasse 46-79, 63201 Füssen'"
+   ]
+  ],
+  [
+   "inv-0014",
+   2,
+   [
+    "FN recipient_name='Mülichen'",
+    "FN recipient_address='Weitzelplatz 9/8, 47143 Hoyerswerda'"
+   ]
+  ],
+  [
+   "inv-0015",
+   2,
+   [
+    "FP recipient_address='Theresa-Kitzmann-Ring 7-9, 60366 Zschopau'",
+    "FN recipient_address='Theresa-Kitzmann-Ring 7-9, 73467 Königs Wusterhausen'"
+   ]
+  ],
+  [
+   "inv-0004",
+   1,
+   [
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0019",
+   1,
+   [
+    "FN recipient_address='Detlev-Hendriks-Allee 8-9, 77701 Gadebusch'"
+   ]
+  ],
+  [
+   "inv-0027",
+   1,
+   [
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0028",
+   1,
+   [
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "con-0000",
+   0,
+   []
+  ],
+  [
+   "con-0001",
+   0,
+   []
+  ],
+  [
+   "con-0002",
+   0,
+   []
+  ],
+  [
+   "con-0004",
+   0,
+   []
+  ],
+  [
+   "con-0005",
+   0,
+   []
+  ],
+  [
+   "con-0006",
+   0,
+   []
+  ],
+  [
+   "con-0007",
+   0,
+   []
+  ]
+ ]
+}

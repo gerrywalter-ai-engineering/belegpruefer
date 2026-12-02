@@ -1,0 +1,285 @@
+{
+ "meta": {
+  "extractor": "llm",
+  "profile": "cloud",
+  "split": "dev",
+  "commit": "8cfcfb1",
+  "prompt_hash": "2d58ee30fad4",
+  "seconds": 1127.5,
+  "options": {
+   "verifier": true,
+   "retry": true,
+   "model_risks": true,
+   "tau": 0.7
+  },
+  "errors": []
+ },
+ "metrics": {
+  "all": {
+   "docs": 139,
+   "field_precision": 0.9229,
+   "field_recall": 0.8268,
+   "field_f1": 0.8722,
+   "evidence_precision": 0.9561,
+   "hallucination_rate": 0.0415,
+   "review_share": 0.0,
+   "rejected_claims": 29,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.08565,
+   "cost_usd_per_doc": 0.000616,
+   "latency_ms_p50": 7000,
+   "latency_ms_p95": 14905,
+   "ece": 0.0482
+  },
+  "invoice": {
+   "docs": 104,
+   "field_precision": 0.9313,
+   "field_recall": 0.8155,
+   "field_f1": 0.8695,
+   "evidence_precision": 0.9569,
+   "hallucination_rate": 0.0528,
+   "review_share": 0.0,
+   "rejected_claims": 3,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.05044,
+   "cost_usd_per_doc": 0.000485,
+   "latency_ms_p50": 6656,
+   "latency_ms_p95": 9217,
+   "ece": 0.0346,
+   "error_detection_recall": 0.9531,
+   "error_false_alarms": 0
+  },
+  "contract": {
+   "docs": 35,
+   "field_precision": 0.8938,
+   "field_recall": 0.8707,
+   "field_f1": 0.8821,
+   "evidence_precision": 0.953,
+   "hallucination_rate": 0.0022,
+   "review_share": 0.0,
+   "rejected_claims": 26,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.03521,
+   "cost_usd_per_doc": 0.001006,
+   "latency_ms_p50": 9047,
+   "latency_ms_p95": 16391,
+   "ece": 0.0956,
+   "risk_recall": 1.0,
+   "risk_false_alarms": 36
+  },
+  "per_field_f1": {
+   "auto_renewal": 1.0,
+   "contract_start": 1.0,
+   "currency": 0.739,
+   "dpa_present": 1.0,
+   "gross_total": 1.0,
+   "iban": 1.0,
+   "invoice_date": 1.0,
+   "invoice_number": 1.0,
+   "issuer_address": 0.76,
+   "issuer_name": 0.625,
+   "issuer_tax_number": 1.0,
+   "issuer_vat_id": 1.0,
+   "jurisdiction": 1.0,
+   "liability_cap": 1.0,
+   "line_item_net": 0.918,
+   "minimum_term": 1.0,
+   "net_total": 0.995,
+   "notice_period": 1.0,
+   "party": 0.156,
+   "payment_terms": 0.913,
+   "price_adjustment_clause": 1.0,
+   "price_amount": 1.0,
+   "price_interval": 1.0,
+   "recipient_address": 0.171,
+   "recipient_name": 0.268,
+   "renewal_period": 1.0,
+   "service_date": 1.0,
+   "term": 1.0,
+   "vat_amount": 1.0,
+   "vat_rate": 1.0
+  }
+ },
+ "worst": [
+  [
+   "inv-0053",
+   11,
+   [
+    "FP issuer_name='HoffmannGmbH'",
+    "FP issuer_address='Virginia-Freudenberger-Ring83/92, 74701Oberviechtach'",
+    "FP recipient_name='WeihmannBergerGmbH&Co.KG'",
+    "FP recipient_address='Buchholzallee79/76, 16052Tubingen'",
+    "FP payment_terms='BitteuberweisenSiedenBetragbiszum09.12.2026.'",
+    "FN issuer_name='Weihmann Berger GmbH & Co. KG'"
+   ]
+  ],
+  [
+   "inv-0087",
+   10,
+   [
+    "FP issuer_name='WagnerDrubin e.G.'",
+    "FP issuer_address='Ernst-August-Aumann-Allee802, 88425Wolgast'",
+    "FP payment_terms='30Tagenetto.'",
+    "FN issuer_name='Blümel'",
+    "FN issuer_address='Ernst-August-Aumann-Allee 802, 88425 Wolgast'",
+    "FN recipient_name='Wagner Drubin e.G.'"
+   ]
+  ],
+  [
+   "inv-0018",
+   9,
+   [
+    "FP issuer_name='Niemeier Döring GmbH & Co. KG'",
+    "FP issuer_address='Trommlerplatz 3-9, 98776 Hildburghausen'",
+    "FP recipient_name='Bruder KG'",
+    "FP recipient_address='Herta-Wirth-Ring 19, 86518 Anklam'",
+    "FN issuer_name='Bruder KG'",
+    "FN issuer_address='Herta-Wirth-Ring 19, 86518 Anklam'"
+   ]
+  ],
+  [
+   "inv-0021",
+   9,
+   [
+    "FP issuer_name='BirnbaumGbR'",
+    "FP issuer_address='Biengasse3/8, 09477Hunfeld'",
+    "FP payment_terms='BitteuberweisenSiedenBetragbiszum16.09.2026.'",
+    "FN issuer_name='Reinhardt'",
+    "FN issuer_address='Biengasse 3/8, 09477 Hünfeld'",
+    "FN recipient_name='Birnbaum GbR'"
+   ]
+  ],
+  [
+   "inv-0027",
+   9,
+   [
+    "FP issuer_name='EberthGmbH&Co.OHG'",
+    "FP issuer_address='Patrizia-Mans-Gasse70-32, 74596Hohenmolsen'",
+    "FP payment_terms='30Tagenetto.'",
+    "FN issuer_name='Eberth GmbH & Co. OHG'",
+    "FN issuer_address='Patrizia-Mans-Gasse 70-32, 74596 Hohenmölsen'",
+    "FN recipient_name='Reinhardt'"
+   ]
+  ],
+  [
+   "inv-0029",
+   9,
+   [
+    "FP issuer_name='Barkholz Sorgatz GmbH'",
+    "FP issuer_address='Carolin-Striebitz-Allee 9, 43953 Schweinfurt'",
+    "FP recipient_name='Jacob'",
+    "FP recipient_address='Meyerallee 4/7, 13695 Viechtach'",
+    "FN issuer_name='Jacob'",
+    "FN issuer_address='Meyerallee 4/7, 13695 Viechtach'"
+   ]
+  ],
+  [
+   "inv-0047",
+   9,
+   [
+    "FP issuer_name='KitzmannKG'",
+    "FP issuer_address='Maritta-Wulff-Allee37-22,04303Herford'",
+    "FP payment_terms='30Tagenetto.'",
+    "FN issuer_name='Kitzmann KG'",
+    "FN issuer_address='Maritta-Wulff-Allee 37-22, 04303 Herford'",
+    "FN recipient_name='Pieper Kruschwitz KG'"
+   ]
+  ],
+  [
+   "inv-0120",
+   9,
+   [
+    "FP issuer_name='LorchGbR'",
+    "FP issuer_address='Siegrid-Schulz-Allee49/48, 72122Koblenz'",
+    "FP payment_terms='30Tagenetto.'",
+    "FN issuer_name='Zahn'",
+    "FN issuer_address='Siegrid-Schulz-Allee 49/48, 72122 Koblenz'",
+    "FN recipient_name='Lorch GbR'"
+   ]
+  ],
+  [
+   "inv-0133",
+   9,
+   [
+    "FP issuer_name='ConradiAG&Co.KG'",
+    "FP issuer_address='Cichoriusgasse4/6, 58902Sigmaringen'",
+    "FP payment_terms='BitteuberweisenSiedenBetragbiszum25.06.2026.'",
+    "FN issuer_name='Rust Kaul e.G.'",
+    "FN issuer_address='Nadeschda-Sorgatz-Gasse 4721, 58902 Sigmaringen'",
+    "FN recipient_name='Conradi AG & Co. KG'"
+   ]
+  ],
+  [
+   "inv-0016",
+   8,
+   [
+    "FP issuer_name='Junken Hahn GmbH & Co. KG'",
+    "FP issuer_address='Wesackstraße 7/5, 70805 Stadtroda'",
+    "FP recipient_name='Staude Stiebitz e.V.'",
+    "FP recipient_address='Melissa-Mosemann-Platz 6, 16272 Griesbach Rottal'",
+    "FN issuer_name='Staude Stiebitz e.V.'",
+    "FN issuer_address='Melissa-Mosemann-Platz 6, 16272 Griesbach Rottal'"
+   ]
+  ],
+  [
+   "inv-0028",
+   8,
+   [
+    "FP issuer_name='Hendriks'",
+    "FP issuer_address='Hinrich-Misicher-Allee 8/5, 74821 Ilmenau'",
+    "FP recipient_name='Jacob'",
+    "FP recipient_address='Marten-Blümel-Ring 35/46, 92221 Schweinfurt'",
+    "FN issuer_name='Jacob'",
+    "FN issuer_address='Marten-Blümel-Ring 35/46, 92221 Schweinfurt'"
+   ]
+  ],
+  [
+   "inv-0035",
+   8,
+   [
+    "FP issuer_name='Striebitz GmbH & Co. KGaA'",
+    "FP issuer_address='Marlen-Caspar-Gasse 2-6, 80988 Stuttgart'",
+    "FP recipient_name='Drewes'",
+    "FP recipient_address='Mentzelplatz 6-8, 61565 Kleve'",
+    "FN issuer_name='Drewes'",
+    "FN issuer_address='Mentzelplatz 6-8, 61565 Kleve'"
+   ]
+  ],
+  [
+   "inv-0038",
+   8,
+   [
+    "FP issuer_name='Hahn Wilms AG & Co. KG'",
+    "FP issuer_address='Junkengasse 7, 22683 Bernburg'",
+    "FP recipient_name='Wende GmbH & Co. OHG'",
+    "FP recipient_address='Losekanngasse 8/9, 03690 Forchheim'",
+    "FN issuer_name='Wende GmbH & Co. OHG'",
+    "FN issuer_address='Losekanngasse 8/9, 03690 Forchheim'"
+   ]
+  ],
+  [
+   "inv-0043",
+   8,
+   [
+    "FP issuer_name='Wilms Schönland AG & Co. KG'",
+    "FP issuer_address='Gotthilf-Girschner-Allee 770, 37947 Pfaffenhofen an der Ilm'",
+    "FP recipient_name='Löchel'",
+    "FP recipient_address='Otmar-Jessel-Platz 4573, 21418 Stendal'",
+    "FN issuer_name='Löchel'",
+    "FN issuer_address='Otmar-Jessel-Platz 4573, 21418 Stendal'"
+   ]
+  ],
+  [
+   "inv-0063",
+   8,
+   [
+    "FP issuer_name='Girschner Wilmsen AG & Co. KG'",
+    "FP issuer_address='Kranzstraße 7-2, 51286 Wesel'",
+    "FP recipient_name='Ullrich Barkholz GmbH'",
+    "FP recipient_address='Julie-Harloff-Weg 70, 18017 Gütersloh'",
+    "FN issuer_name='Ullrich Barkholz GmbH'",
+    "FN issuer_address='Julie-Harloff-Weg 70, 18017 Gütersloh'"
+   ]
+  ]
+ ]
+}

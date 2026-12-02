@@ -1,0 +1,285 @@
+{
+ "meta": {
+  "extractor": "dummy",
+  "profile": "-",
+  "split": "dev",
+  "commit": "8cfcfb1",
+  "prompt_hash": "2d58ee30fad4",
+  "seconds": 0.1,
+  "options": {
+   "verifier": true,
+   "retry": true,
+   "model_risks": true,
+   "tau": 0.7
+  },
+  "errors": []
+ },
+ "metrics": {
+  "all": {
+   "docs": 139,
+   "field_precision": 0.0,
+   "field_recall": 0.0,
+   "field_f1": 0.0,
+   "evidence_precision": 0.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0
+  },
+  "invoice": {
+   "docs": 104,
+   "field_precision": 0.0,
+   "field_recall": 0.0,
+   "field_f1": 0.0,
+   "evidence_precision": 0.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0,
+   "error_detection_recall": 0.0,
+   "error_false_alarms": 0
+  },
+  "contract": {
+   "docs": 35,
+   "field_precision": 0.0,
+   "field_recall": 0.0,
+   "field_f1": 0.0,
+   "evidence_precision": 0.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0,
+   "risk_recall": 0.0,
+   "risk_false_alarms": 0
+  },
+  "per_field_f1": {
+   "auto_renewal": 0.0,
+   "contract_start": 0.0,
+   "currency": 0.0,
+   "dpa_present": 0.0,
+   "gross_total": 0.0,
+   "iban": 0.0,
+   "invoice_date": 0.0,
+   "invoice_number": 0.0,
+   "issuer_address": 0.0,
+   "issuer_name": 0.0,
+   "issuer_tax_number": 0.0,
+   "issuer_vat_id": 0.0,
+   "jurisdiction": 0.0,
+   "liability_cap": 0.0,
+   "line_item_net": 0.0,
+   "minimum_term": 0.0,
+   "net_total": 0.0,
+   "notice_period": 0.0,
+   "party": 0.0,
+   "payment_terms": 0.0,
+   "price_adjustment_clause": 0.0,
+   "price_amount": 0.0,
+   "price_interval": 0.0,
+   "recipient_address": 0.0,
+   "recipient_name": 0.0,
+   "renewal_period": 0.0,
+   "service_date": 0.0,
+   "term": 0.0,
+   "vat_amount": 0.0,
+   "vat_rate": 0.0
+  }
+ },
+ "worst": [
+  [
+   "inv-0014",
+   19,
+   [
+    "FN issuer_name='Textor GmbH & Co. OHG'",
+    "FN issuer_address='Brit-Hering-Gasse 92-97, 79868 Ebern'",
+    "FN recipient_name='Mülichen'",
+    "FN recipient_address='Weitzelplatz 9/8, 47143 Hoyerswerda'",
+    "FN invoice_number='RE-2026-4585'",
+    "FN invoice_date='2026-04-01'"
+   ]
+  ],
+  [
+   "inv-0015",
+   19,
+   [
+    "FN issuer_name='Reuter Butte AG & Co. KG'",
+    "FN issuer_address='Ramazan-Täsche-Platz 6166, 60366 Zschopau'",
+    "FN recipient_name='Kramer'",
+    "FN recipient_address='Theresa-Kitzmann-Ring 7-9, 73467 Königs Wusterhausen'",
+    "FN invoice_number='RE-2026-4788'",
+    "FN invoice_date='2026-07-16'"
+   ]
+  ],
+  [
+   "inv-0029",
+   19,
+   [
+    "FN issuer_name='Jacob'",
+    "FN issuer_address='Meyerallee 4/7, 13695 Viechtach'",
+    "FN recipient_name='Barkholz Sorgatz GmbH'",
+    "FN recipient_address='Carolin-Striebitz-Allee 9, 43953 Schweinfurt'",
+    "FN invoice_number='RE-2026-1359'",
+    "FN invoice_date='2026-07-22'"
+   ]
+  ],
+  [
+   "inv-0036",
+   19,
+   [
+    "FN issuer_name='Langern GmbH'",
+    "FN issuer_address='Wendelin-Hövel-Weg 6/2, 27315 Celle'",
+    "FN recipient_name='Ruppersberger Hecker e.V.'",
+    "FN recipient_address='Eileen-Sontag-Allee 1/3, 45502 Rehau'",
+    "FN invoice_number='RE-2026-8900'",
+    "FN invoice_date='2026-04-25'"
+   ]
+  ],
+  [
+   "inv-0039",
+   19,
+   [
+    "FN issuer_name='Weihmann Berger GmbH & Co. KG'",
+    "FN issuer_address='Buchholzallee 79/76, 16052 Tübingen'",
+    "FN recipient_name='Cichorius Mälzer AG'",
+    "FN recipient_address='Schachtstraße 56, 35218 Peine'",
+    "FN invoice_number='RE-2026-6928'",
+    "FN invoice_date='2026-02-15'"
+   ]
+  ],
+  [
+   "inv-0041",
+   19,
+   [
+    "FN issuer_name='Mentzel Bender AG'",
+    "FN issuer_address='Buchholzweg 99, 79807 Hettstedt'",
+    "FN recipient_name='Mülichen'",
+    "FN recipient_address='Tomislav-Dobes-Ring 38, 37788 Kassel'",
+    "FN invoice_number='RE-2026-8368'",
+    "FN invoice_date='2026-10-20'"
+   ]
+  ],
+  [
+   "inv-0047",
+   19,
+   [
+    "FN issuer_name='Kitzmann KG'",
+    "FN issuer_address='Maritta-Wulff-Allee 37-22, 04303 Herford'",
+    "FN recipient_name='Pieper Kruschwitz KG'",
+    "FN recipient_address='Beierallee 6450, 15667 Höxter'",
+    "FN invoice_number='RE-2026-6447'",
+    "FN invoice_date='2026-03-10'"
+   ]
+  ],
+  [
+   "inv-0053",
+   19,
+   [
+    "FN issuer_name='Weihmann Berger GmbH & Co. KG'",
+    "FN issuer_address='Buchholzallee 79/76, 16052 Tübingen'",
+    "FN recipient_name='Hoffmann GmbH'",
+    "FN recipient_address='Virginia-Freudenberger-Ring 83/92, 74701 Oberviechtach'",
+    "FN invoice_number='RE-2026-6928'",
+    "FN invoice_date='2026-11-25'"
+   ]
+  ],
+  [
+   "inv-0057",
+   19,
+   [
+    "FN issuer_name='Haase'",
+    "FN issuer_address='Wähnerweg 2, 85786 Einbeck'",
+    "FN recipient_name='Reichmann Karz KG'",
+    "FN recipient_address='Schmidtstraße 5348, 44375 Iserlohn'",
+    "FN invoice_number='RE-2026-4125'",
+    "FN invoice_date='2026-01-10'"
+   ]
+  ],
+  [
+   "inv-0082",
+   19,
+   [
+    "FN issuer_name='Junken Salz AG'",
+    "FN issuer_address='Schusterweg 71/48, 37454 Pößneck'",
+    "FN recipient_name='Ehlert'",
+    "FN recipient_address='Stollallee 0, 70127 Aachen'",
+    "FN invoice_number='RE-2026-3174'",
+    "FN invoice_date='2026-05-08'"
+   ]
+  ],
+  [
+   "inv-0084",
+   19,
+   [
+    "FN issuer_name='Wagenknecht e.V.'",
+    "FN issuer_address='Luis-Koch-Ring 362, 89092 Jena'",
+    "FN recipient_name='Hamann'",
+    "FN recipient_address='Schmiedtweg 23-31, 96565 Gotha'",
+    "FN invoice_number='RE-2026-8032'",
+    "FN invoice_date='2026-02-16'"
+   ]
+  ],
+  [
+   "inv-0113",
+   19,
+   [
+    "FN issuer_name='Heydrich Krause Stiftung & Co. KG'",
+    "FN issuer_address='Seipallee 112, 16979 Eisleben'",
+    "FN recipient_name='Kramer'",
+    "FN recipient_address='Nelly-Stolze-Allee 277, 70145 Vilsbiburg'",
+    "FN invoice_number='RE-2026-2898'",
+    "FN invoice_date='2026-02-18'"
+   ]
+  ],
+  [
+   "inv-0116",
+   19,
+   [
+    "FN issuer_name='Werner OHG mbH'",
+    "FN issuer_address='Mirko-Klapp-Allee 9/9, 10272 Büsingen am Hochrhein'",
+    "FN recipient_name='Schmidt Gunpf AG & Co. OHG'",
+    "FN recipient_address='Handestraße 1516, 77982 Altentreptow'",
+    "FN invoice_number='RE-2026-4389'",
+    "FN invoice_date='2026-08-22'"
+   ]
+  ],
+  [
+   "inv-0117",
+   19,
+   [
+    "FN issuer_name='Wähner'",
+    "FN issuer_address='Sauerstraße 392, 69958 Lüdenscheid'",
+    "FN recipient_name='Süßebier'",
+    "FN recipient_address='Kruschwitzring 8/3, 69848 Waren'",
+    "FN invoice_number='RE-2026-7790'",
+    "FN invoice_date='2026-01-24'"
+   ]
+  ],
+  [
+   "inv-0123",
+   19,
+   [
+    "FN issuer_name='Weinhold OHG mbH'",
+    "FN issuer_address='Valerij-Trupp-Ring 1, 02481 Grevesmühlen'",
+    "FN recipient_name='Kraushaar Mende KGaA'",
+    "FN recipient_address='Jopichgasse 2-9, 91901 Nürtingen'",
+    "FN invoice_number='RE-2026-9814'",
+    "FN invoice_date='2026-10-01'"
+   ]
+  ]
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "meta": {
+  "extractor": "llm",
+  "profile": "cloud",
+  "split": "dev",
+  "commit": "8cfcfb1",
+  "prompt_hash": "2d58ee30fad4",
+  "seconds": 351.9,
+  "options": {
+   "verifier": true,
+   "retry": true,
+   "model_risks": true,
+   "tau": 0.7
+  },
+  "errors": []
+ },
+ "metrics": {
+  "all": {
+   "docs": 40,
+   "field_precision": 0.9496,
+   "field_recall": 0.8971,
+   "field_f1": 0.9226,
+   "evidence_precision": 0.988,
+   "hallucination_rate": 0.0407,
+   "review_share": 0.0,
+   "rejected_claims": 13,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.02663,
+   "cost_usd_per_doc": 0.000666,
+   "latency_ms_p50": 7625,
+   "latency_ms_p95": 16266,
+   "ece": 0.0299
+  },
+  "invoice": {
+   "docs": 30,
+   "field_precision": 0.9363,
+   "field_recall": 0.882,
+   "field_f1": 0.9084,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0513,
+   "review_share": 0.0,
+   "rejected_claims": 1,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.01557,
+   "cost_usd_per_doc": 0.000519,
+   "latency_ms_p50": 7452,
+   "latency_ms_p95": 9061,
+   "ece": 0.0401,
+   "error_detection_recall": 1.0,
+   "error_false_alarms": 0
+  },
+  "contract": {
+   "docs": 10,
+   "field_precision": 1.0,
+   "field_recall": 0.9552,
+   "field_f1": 0.9771,
+   "evidence_precision": 0.9453,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 12,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.01106,
+   "cost_usd_per_doc": 0.001106,
+   "latency_ms_p50": 14717,
+   "latency_ms_p95": 16686,
+   "ece": 0.0793,
+   "risk_recall": 1.0,
+   "risk_false_alarms": 0
+  },
+  "invoice_digital": {
+   "docs": 28,
+   "field_precision": 0.939,
+   "field_recall": 0.8905,
+   "field_f1": 0.9141,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0501,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.01449,
+   "cost_usd_per_doc": 0.000517,
+   "latency_ms_p50": 7452,
+   "latency_ms_p95": 9061,
+   "ece": 0.0365
+  },
+  "invoice_scan": {
+   "docs": 2,
+   "field_precision": 0.8929,
+   "field_recall": 0.7576,
+   "field_f1": 0.8197,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0714,
+   "review_share": 0.0,
+   "rejected_claims": 1,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.00108,
+   "cost_usd_per_doc": 0.000541,
+   "latency_ms_p50": 7452,
+   "latency_ms_p95": 7452,
+   "ece": 0.1
+  },
+  "per_field_f1": {
+   "auto_renewal": 1.0,
+   "contract_start": 1.0,
+   "currency": 0.824,
+   "dpa_present": 1.0,
+   "gross_total": 1.0,
+   "iban": 1.0,
+   "invoice_date": 1.0,
+   "invoice_number": 1.0,
+   "issuer_address": 0.9,
+   "issuer_name": 0.633,
+   "issuer_tax_number": 1.0,
+   "issuer_vat_id": 1.0,
+   "jurisdiction": 1.0,
+   "liability_cap": 1.0,
+   "line_item_net": 0.964,
+   "minimum_term": 1.0,
+   "net_total": 1.0,
+   "notice_period": 1.0,
+   "party": 0.824,
+   "payment_terms": 0.967,
+   "price_adjustment_clause": 1.0,
+   "price_amount": 1.0,
+   "price_interval": 1.0,
+   "recipient_address": 0.583,
+   "recipient_name": 0.5,
+   "renewal_period": 1.0,
+   "service_date": 1.0,
+   "term": 1.0,
+   "vat_amount": 1.0,
+   "vat_rate": 1.0
+  }
+ },
+ "worst": [
+  [
+   "inv-0018",
+   9,
+   [
+    "FP issuer_name='Niemeier Döring GmbH & Co. KG'",
+    "FP issuer_address='Trommlerplatz 3-9, 98776 Hildburghausen'",
+    "FP recipient_name='Bruder KG'",
+    "FP recipient_address='Herta-Wirth-Ring 19, 86518 Anklam'",
+    "FN issuer_name='Bruder KG'",
+    "FN issuer_address='Herta-Wirth-Ring 19, 86518 Anklam'"
+   ]
+  ],
+  [
+   "inv-0029",
+   8,
+   [
+    "FP issuer_name='Barkholz Sorgatz GmbH'",
+    "FP issuer_address='Carolyn-Striebitz-Allee 9, 43953 Schweinfurt'",
+    "FP recipient_name='Jacob'",
+    "FP recipient_address='Meyerallee 4/7, 13695 Viechtach'",
+    "FN issuer_name='Jacob'",
+    "FN issuer_address='Meyerallee 4/7, 13695 Viechtach'"
+   ]
+  ],
+  [
+   "inv-0035",
+   8,
+   [
+    "FP issuer_name='Striebitz GmbH & Co. KGaA'",
+    "FP issuer_address='Marlen-Caspar-Gasse 2-6, 80988 Stuttgart'",
+    "FP recipient_name='Drewes'",
+    "FP recipient_address='Mentzelplatz 6-8, 61565 Kleve'",
+    "FN issuer_name='Drewes'",
+    "FN issuer_address='Mentzelplatz 6-8, 61565 Kleve'"
+   ]
+  ],
+  [
+   "inv-0000",
+   6,
+   [
+    "FP issuer_name='Trubin KGaA'",
+    "FP recipient_name='Dowerg'",
+    "FP recipient_address='Henschelplatz 218, 00133 Regen'",
+    "FN issuer_name='Dowerg'",
+    "FN recipient_name='Trubin KGaA'",
+    "FN recipient_address='Tom-Schacht-Ring 2, 54235 Bremervörde'"
+   ]
+  ],
+  [
+   "inv-0011",
+   6,
+   [
+    "FN recipient_name='Kabus'",
+    "FN recipient_address='Philomena-Heß-Platz 1/2, 55698 Kusel'",
+    "FN line_item_net='420.00'",
+    "FN line_item_net='680.00'",
+    "FN line_item_net='650.00'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0021",
+   6,
+   [
+    "FP issuer_name='BirnbaumGbR'",
+    "FP recipient_name='Reinhardt'",
+    "FN issuer_name='Reinhardt'",
+    "FN recipient_name='Birnbaum GbR'",
+    "FN recipient_address='Marie-Bolzmann-Straße 11-39, 94131 Schlüchtern'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0040",
+   6,
+   [
+    "FP issuer_name='Mitschke Wende KG'",
+    "FP recipient_name='Gude'",
+    "FN issuer_name='Gude'",
+    "FN recipient_name='Mitschke Wende KG'",
+    "FN recipient_address='Schottinring 871, 44905 Heiligenstadt'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0013",
+   5,
+   [
+    "FP issuer_name='Finke AG'",
+    "FP recipient_name='Sölzer'",
+    "FN issuer_name='Sölzer'",
+    "FN recipient_name='Finke AG'",
+    "FN recipient_address='Willibald-Schmidt-Gasse 46-79, 63201 Füssen'"
+   ]
+  ],
+  [
+   "inv-0016",
+   5,
+   [
+    "FP issuer_name='Junken Hahn GmbH & Co. KG'",
+    "FP recipient_name='Staude Stiebitz e.V.'",
+    "FN issuer_name='Staude Stiebitz e.V.'",
+    "FN recipient_name='Junken Hahn GmbH & Co. KG'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0027",
+   5,
+   [
+    "FP payment_terms='30Tagenetto.'",
+    "FN recipient_name='Reinhardt'",
+    "FN recipient_address='Schomberweg 28-40, 31611 Eggenfelden'",
+    "FN currency='EUR'",
+    "FN payment_terms='Zahlungsziel: 30 Tage netto.'"
+   ]
+  ],
+  [
+   "inv-0004",
+   4,
+   [
+    "FP issuer_name='Rosenow AG'",
+    "FP recipient_name='Schlosser'",
+    "FN issuer_name='Schlosser'",
+    "FN recipient_name='Rosenow AG'"
+   ]
+  ],
+  [
+   "inv-0010",
+   4,
+   [
+    "FN recipient_name='Förster'",
+    "FN recipient_address='Zenta-Gierschner-Straße 2, 63421 Bad Kissingen'",
+    "FN line_item_net='420.00'",
+    "FN line_item_net='1440.00'"
+   ]
+  ],
+  [
+   "inv-0025",
+   4,
+   [
+    "FP issuer_name='Jockel KG'",
+    "FP recipient_name='Misicher'",
+    "FN issuer_name='Misicher'",
+    "FN recipient_name='Jockel KG'"
+   ]
+  ],
+  [
+   "inv-0028",
+   4,
+   [
+    "FP issuer_name='Hendriks'",
+    "FP recipient_name='Jacob'",
+    "FN issuer_name='Jacob'",
+    "FN recipient_name='Hendriks'"
+   ]
+  ],
+  [
+   "inv-0014",
+   3,
+   [
+    "FN recipient_name='Mülichen'",
+    "FN recipient_address='Weitzelplatz 9/8, 47143 Hoyerswerda'",
+    "FN currency='EUR'"
+   ]
+  ]
+ ]
+}

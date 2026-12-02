@@ -1,0 +1,167 @@
+{
+ "meta": {
+  "extractor": "oracle",
+  "profile": "-",
+  "split": "all",
+  "commit": "8cfcfb1",
+  "prompt_hash": "2d58ee30fad4",
+  "seconds": 0.1,
+  "options": {
+   "verifier": true,
+   "retry": true,
+   "model_risks": true,
+   "tau": 0.7
+  },
+  "errors": []
+ },
+ "metrics": {
+  "all": {
+   "docs": 91,
+   "field_precision": 1.0,
+   "field_recall": 1.0,
+   "field_f1": 1.0,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0
+  },
+  "invoice": {
+   "docs": 91,
+   "field_precision": 1.0,
+   "field_recall": 1.0,
+   "field_f1": 1.0,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0,
+   "error_detection_recall": 0.8776,
+   "error_false_alarms": 0
+  },
+  "contract": {
+   "docs": 0,
+   "field_precision": 0.0,
+   "field_recall": 0.0,
+   "field_f1": 0.0,
+   "evidence_precision": 0.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 0.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0,
+   "risk_recall": 0.0,
+   "risk_false_alarms": 0
+  },
+  "per_field_f1": {
+   "currency": 1.0,
+   "gross_total": 1.0,
+   "iban": 1.0,
+   "invoice_date": 1.0,
+   "invoice_number": 1.0,
+   "issuer_address": 1.0,
+   "issuer_name": 1.0,
+   "issuer_tax_number": 1.0,
+   "issuer_vat_id": 1.0,
+   "line_item_net": 1.0,
+   "net_total": 1.0,
+   "payment_terms": 1.0,
+   "recipient_address": 1.0,
+   "recipient_name": 1.0,
+   "service_date": 1.0,
+   "vat_amount": 1.0,
+   "vat_rate": 1.0
+  }
+ },
+ "worst": [
+  [
+   "inv-0059",
+   0,
+   []
+  ],
+  [
+   "inv-0060",
+   0,
+   []
+  ],
+  [
+   "inv-0061",
+   0,
+   []
+  ],
+  [
+   "inv-0062",
+   0,
+   []
+  ],
+  [
+   "inv-0063",
+   0,
+   []
+  ],
+  [
+   "inv-0064",
+   0,
+   []
+  ],
+  [
+   "inv-0065",
+   0,
+   []
+  ],
+  [
+   "inv-0066",
+   0,
+   []
+  ],
+  [
+   "inv-0067",
+   0,
+   []
+  ],
+  [
+   "inv-0068",
+   0,
+   []
+  ],
+  [
+   "inv-0069",
+   0,
+   []
+  ],
+  [
+   "inv-0070",
+   0,
+   []
+  ],
+  [
+   "inv-0071",
+   0,
+   []
+  ],
+  [
+   "inv-0072",
+   0,
+   []
+  ],
+  [
+   "inv-0073",
+   0,
+   []
+  ]
+ ]
+}

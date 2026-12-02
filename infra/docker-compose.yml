@@ -1,0 +1,54 @@
+# docker compose -f infra/docker-compose.yml --profile cloud up      # OpenAI (needs OPENAI_API_KEY)
+# docker compose -f infra/docker-compose.yml --profile offline up    # local Ollama, no internet, no API key
+name: belegpruefer
+
+services:
+  app:
+    build: { context: .., dockerfile: infra/Dockerfile }
+    ports: ["8820:8820"]
+    environment:
+      LLM_PROFILE: ${LLM_PROFILE:-cloud}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      BELEGPRUEFER_BUDGET_USD: ${BELEGPRUEFER_BUDGET_USD:-0.90}
+      BELEGPRUEFER_BUDGET_FILE: /data/budget-ledger.json
+    volumes: ["belegpruefer-data:/data"]
+    restart: "no"
+    profiles: ["cloud"]
+
+  app-offline:
+    build: { context: .., dockerfile: infra/Dockerfile }
+    ports: ["8820:8820"]
+    environment:
+      LLM_PROFILE: offline-small
+      OLLAMA_BASE_URL: http://ollama:11434/v1
+    volumes: ["belegpruefer-data:/data"]
+    depends_on: [ollama-pull]
+    networks: [internal]
+    restart: "no"
+    profiles: ["offline"]
+
+  ollama:
+    image: ollama/ollama:0.4.7
+    volumes: ["ollama-models:/root/.ollama"]
+    networks: [internal, egress]
+    restart: "no"
+    profiles: ["offline"]
+
+  # Pulls the model once; afterwards the stack runs without internet.
+  ollama-pull:
+    image: ollama/ollama:0.4.7
+    environment: { OLLAMA_HOST: "ollama:11434" }
+    entrypoint: ["sh", "-c", "ollama pull qwen2.5:1.5b && ollama pull qwen2.5:3b"]
+    depends_on: [ollama]
+    networks: [internal, egress]
+    restart: "no"
+    profiles: ["offline"]
+
+networks:
+  internal: { internal: true }   # the app container has no route to the internet
+  egress: {}
+
+volumes:
+  belegpruefer-data:
+  ollama-models:

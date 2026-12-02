@@ -1,0 +1,157 @@
+# LLM gateway configuration for Belegpruefer (format of llm_gateway from TicketPilot).
+#
+# providers: how a provider is reached (all speak the OpenAI protocol).
+# models:    concrete models with capabilities and prices (USD per 1M tokens).
+# profiles:  one fallback chain per role, tried left to right.
+#
+# Roles: classify (document type), extract (fields with block references),
+#        risk_flags (contract risks with evidence).
+
+providers:
+  openai:
+    kind: openai
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    network: cloud
+
+  openrouter:
+    kind: openrouter
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    network: cloud
+    provider_preferences:
+      only: [openai]
+      data_collection: deny
+      allow_fallbacks: false
+
+  ollama:
+    kind: ollama
+    base_url: http://127.0.0.1:11434/v1
+    base_url_env: OLLAMA_BASE_URL
+    network: local
+
+  lizard:
+    kind: lizard
+    base_url: http://127.0.0.1:8013/v1
+    base_url_env: LIZARD_BASE_URL
+    network: local
+
+  vllm:
+    kind: vllm
+    base_url: http://127.0.0.1:8000/v1
+    base_url_env: VLLM_BASE_URL
+    network: local
+
+models:
+  # --- OpenAI: small, cheap models are enough for grounded extraction ---
+  gpt-4o-mini:
+    provider: openai
+    model: gpt-4o-mini
+    structured: json_schema
+    supports_vision: true
+    context_window: 128000
+    price_in: 0.15
+    price_out: 0.60
+
+  gpt-4.1-mini:
+    provider: openai
+    model: gpt-4.1-mini
+    structured: json_schema
+    supports_vision: true
+    context_window: 1000000
+    price_in: 0.40
+    price_out: 1.60
+
+  # --- OpenRouter fallback (OpenAI upstream only) ---
+  or-gpt-4o-mini:
+    provider: openrouter
+    model: openai/gpt-4o-mini
+    structured: json_schema
+    context_window: 128000
+    price_in: 0.15
+    price_out: 0.60
+
+  # --- Local ---
+  ollama-small:
+    provider: ollama
+    model: qwen2.5:1.5b
+    model_env: OLLAMA_SMALL_MODEL
+    structured: json_object
+    context_window: 32768
+
+  ollama-main:
+    provider: ollama
+    model: qwen2.5:3b
+    model_env: OLLAMA_MAIN_MODEL
+    structured: json_object
+    context_window: 32768
+
+  lizard-native:
+    provider: lizard
+    model: auto
+    model_env: LIZARD_MODEL
+    structured: prompt
+    context_window: 8192
+
+  vllm-main:
+    provider: vllm
+    model: Qwen/Qwen2.5-7B-Instruct-AWQ
+    model_env: VLLM_MODEL
+    structured: prompt
+    context_window: 32768
+
+profiles:
+  cloud:
+    roles:
+      classify: [gpt-4o-mini, or-gpt-4o-mini]
+      extract: [gpt-4o-mini, or-gpt-4o-mini]
+      risk_flags: [gpt-4o-mini, or-gpt-4o-mini]
+
+  cloud-large:
+    roles:
+      classify: [gpt-4o-mini]
+      extract: [gpt-4.1-mini, or-gpt-4o-mini]
+      risk_flags: [gpt-4.1-mini, or-gpt-4o-mini]
+
+  openrouter:
+    roles:
+      classify: [or-gpt-4o-mini]
+      extract: [or-gpt-4o-mini]
+      risk_flags: [or-gpt-4o-mini]
+
+  offline:
+    offline: true
+    roles:
+      classify: [ollama-small, lizard-native]
+      extract: [ollama-main, ollama-small, lizard-native]
+      risk_flags: [ollama-main, ollama-small]
+
+  offline-small:
+    offline: true
+    roles:
+      classify: [ollama-small]
+      extract: [ollama-small]
+      risk_flags: [ollama-small]
+
+  lizard:
+    offline: true
+    roles:
+      classify: [lizard-native]
+      extract: [lizard-native]
+      risk_flags: [lizard-native]
+
+  kaggle:
+    offline: true
+    roles:
+      classify: [vllm-main]
+      extract: [vllm-main]
+      risk_flags: [vllm-main]
+
+defaults:
+  timeout_s: 120
+  retries: 2
+  backoff_base_s: 0.5
+  circuit_breaker:
+    failure_threshold: 3
+    window_s: 60
+    cooldown_s: 30

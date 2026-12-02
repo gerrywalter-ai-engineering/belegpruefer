@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule: [{ cron: "0 3 * * *" }]
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { python-version: "3.11" }
+      - run: uv sync --extra ocr
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run mypy
+      - name: Unit and offline tests (network blocked inside the offline tests)
+        run: uv run pytest -q --cov=belegpruefer.pipeline.rules --cov-branch --cov-fail-under=100 --cov-report=term-missing
+
+  eval-gate:
+    runs-on: ubuntu-latest
+    needs: lint-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { python-version: "3.11" }
+      - run: uv sync
+      - name: Build the small synthetic dataset (deterministic)
+        run: uv run python -m belegpruefer.evals.dataset build --small --out data
+      - name: Harness check (dummy must score 0, oracle must score 1 incl. error and risk recall)
+        run: |
+          uv run python -m belegpruefer.evals.run --extractor dummy --split all --name ci_dummy
+          uv run python -m belegpruefer.evals.run --extractor oracle --split all --name ci_oracle | tee oracle.md
+          grep -q "| field_f1 | 1.0 | 1.0 | 1.0 |" oracle.md
+          grep -q "| error_detection_recall | | 1.0 | |" oracle.md
+      - uses: actions/upload-artifact@v4
+        with: { name: eval-reports, path: belegpruefer/evals/results/ }
+
+  offline-agent:
+    # The real agent with a small local model on the CPU runner: proves the offline profile end to end.
+    runs-on: ubuntu-latest
+    needs: lint-test
+    if: github.event_name != 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with: { python-version: "3.11" }
+      - run: uv sync
+      - name: Install Ollama and pull a small model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > ollama.log 2>&1 &)
+          sleep 5
+          ollama pull qwen2.5:1.5b
+      - run: uv run python -m belegpruefer.evals.dataset build --small --out data
+      - run: uv run python -m belegpruefer.evals.run --extractor llm --profile offline-small --split all --limit 4 --name ci_offline

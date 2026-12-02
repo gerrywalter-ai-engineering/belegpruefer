@@ -1,0 +1,301 @@
+{
+ "meta": {
+  "extractor": "llm",
+  "profile": "cloud",
+  "split": "test",
+  "commit": "8cfcfb1",
+  "prompt_hash": "2d58ee30fad4",
+  "seconds": 651.7,
+  "options": {
+   "verifier": true,
+   "retry": true,
+   "model_risks": true,
+   "tau": 0.7
+  },
+  "errors": []
+ },
+ "metrics": {
+  "all": {
+   "docs": 61,
+   "field_precision": 0.963,
+   "field_recall": 0.9155,
+   "field_f1": 0.9386,
+   "evidence_precision": 0.9989,
+   "hallucination_rate": 0.0265,
+   "review_share": 0.0,
+   "rejected_claims": 22,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.04156,
+   "cost_usd_per_doc": 0.000681,
+   "latency_ms_p50": 8547,
+   "latency_ms_p95": 17671,
+   "ece": 0.0299
+  },
+  "invoice": {
+   "docs": 46,
+   "field_precision": 0.9535,
+   "field_recall": 0.9042,
+   "field_f1": 0.9282,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0332,
+   "review_share": 0.0,
+   "rejected_claims": 6,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.02531,
+   "cost_usd_per_doc": 0.00055,
+   "latency_ms_p50": 8233,
+   "latency_ms_p95": 10047,
+   "ece": 0.0149,
+   "error_detection_recall": 0.9615,
+   "error_false_alarms": 0
+  },
+  "contract": {
+   "docs": 15,
+   "field_precision": 1.0,
+   "field_recall": 0.9602,
+   "field_f1": 0.9797,
+   "evidence_precision": 0.9948,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 16,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.01625,
+   "cost_usd_per_doc": 0.001083,
+   "latency_ms_p50": 15671,
+   "latency_ms_p95": 20891,
+   "ece": 0.0883,
+   "risk_recall": 1.0,
+   "risk_false_alarms": 0
+  },
+  "invoice_digital": {
+   "docs": 39,
+   "field_precision": 0.9616,
+   "field_recall": 0.9274,
+   "field_f1": 0.9442,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0338,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.02078,
+   "cost_usd_per_doc": 0.000533,
+   "latency_ms_p50": 8202,
+   "latency_ms_p95": 10295,
+   "ece": 0.0241
+  },
+  "invoice_scan": {
+   "docs": 7,
+   "field_precision": 0.901,
+   "field_recall": 0.7712,
+   "field_f1": 0.8311,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0297,
+   "review_share": 0.0,
+   "rejected_claims": 6,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.00453,
+   "cost_usd_per_doc": 0.000647,
+   "latency_ms_p50": 8297,
+   "latency_ms_p95": 10047,
+   "ece": 0.0446
+  },
+  "per_field_f1": {
+   "auto_renewal": 1.0,
+   "contract_start": 1.0,
+   "currency": 0.821,
+   "dpa_present": 1.0,
+   "gross_total": 1.0,
+   "iban": 1.0,
+   "invoice_date": 1.0,
+   "invoice_number": 1.0,
+   "issuer_address": 0.935,
+   "issuer_name": 0.804,
+   "issuer_tax_number": 1.0,
+   "issuer_vat_id": 1.0,
+   "jurisdiction": 1.0,
+   "liability_cap": 1.0,
+   "line_item_net": 0.951,
+   "minimum_term": 1.0,
+   "net_total": 1.0,
+   "notice_period": 1.0,
+   "party": 0.846,
+   "payment_terms": 0.933,
+   "price_adjustment_clause": 1.0,
+   "price_amount": 1.0,
+   "price_interval": 1.0,
+   "recipient_address": 0.587,
+   "recipient_name": 0.713,
+   "renewal_period": 1.0,
+   "service_date": 1.0,
+   "term": 1.0,
+   "vat_amount": 1.0,
+   "vat_rate": 1.0
+  }
+ },
+ "worst": [
+  [
+   "inv-0026",
+   11,
+   [
+    "FP line_item_net='145,00'",
+    "FP line_item_net='12,00'",
+    "FP line_item_net='0,12'",
+    "FP line_item_net='3,50'",
+    "FP payment_terms='30Tagenetto.'",
+    "FN line_item_net='435.00'"
+   ]
+  ],
+  [
+   "inv-0008",
+   8,
+   [
+    "FP issuer_name='Scholtz Rose AG'",
+    "FP issuer_address='Amalie-Hettner-Platz 61/53, 78498 Strasburg'",
+    "FP recipient_name='Hentschel'",
+    "FP recipient_address='Siegbert-Sontag-Weg 64/43, 62475 Amberg'",
+    "FN issuer_name='Hentschel'",
+    "FN issuer_address='Siegbert-Sontag-Weg 64/43, 62475 Amberg'"
+   ]
+  ],
+  [
+   "inv-0033",
+   8,
+   [
+    "FP issuer_name='Speer AG'",
+    "FP issuer_address='Orhan-Zobel-Platz 50/12, 68117 Karlsruhe'",
+    "FP recipient_name='Eberth e.V.'",
+    "FP recipient_address='Marita-Wieloch-Weg 6933, 90422 Eisenach'",
+    "FN issuer_name='Eberth e.V.'",
+    "FN issuer_address='Marita-Wieloch-Weg 6933, 90422 Eisenach'"
+   ]
+  ],
+  [
+   "inv-0093",
+   8,
+   [
+    "FP issuer_name='Rogner Naser AG'",
+    "FP issuer_address='Krausplatz 4-9, 80657 Ilmenau'",
+    "FP recipient_name='Loos'",
+    "FP recipient_address='Hamannplatz 5/8, 09993 Northeim'",
+    "FN issuer_name='Loos'",
+    "FN issuer_address='Hamannplatz 5/8, 09993 Northeim'"
+   ]
+  ],
+  [
+   "inv-0044",
+   7,
+   [
+    "FP issuer_name='KohlerRohrdanzAG'",
+    "FP recipient_name='Jessele.v.'",
+    "FP payment_terms='30Tagenetto.'",
+    "FN issuer_name='Jessel e.V.'",
+    "FN recipient_name='Köhler Röhrdanz AG'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0059",
+   6,
+   [
+    "FN recipient_name='Ullrich'",
+    "FN recipient_address='Sergej-Gierschner-Gasse 8-3, 00499 Hoyerswerda'",
+    "FN line_item_net='1950.00'",
+    "FN line_item_net='630.00'",
+    "FN currency='EUR'",
+    "FN payment_terms='Zahlbar innerhalb von 14 Tagen ohne Abzug.'"
+   ]
+  ],
+  [
+   "inv-0102",
+   6,
+   [
+    "FP issuer_name='Schönland KG'",
+    "FP recipient_name='Zahn'",
+    "FN issuer_name='Zahn'",
+    "FN recipient_name='Schönland KG'",
+    "FN recipient_address='Riza-Kabus-Allee 6074, 54447 Geithain'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0023",
+   5,
+   [
+    "FP recipient_name='Ring GbR'",
+    "FN recipient_name='Thies Kusch GbR'",
+    "FN recipient_address='Buttestr. 6, 94013 Zschopau'",
+    "FN line_item_net='1800.00'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0037",
+   5,
+   [
+    "FP issuer_name='Wulf Rosenow KG'",
+    "FP recipient_name='Kühnert'",
+    "FN issuer_name='Kühnert'",
+    "FN recipient_name='Wulf Rosenow KG'",
+    "FN recipient_address='Gerold-Franke-Weg 1, 76797 Guben'"
+   ]
+  ],
+  [
+   "inv-0034",
+   4,
+   [
+    "FP issuer_name='Noack Stiftung & Co. KG'",
+    "FP recipient_name='Scheel'",
+    "FN issuer_name='Scheel'",
+    "FN recipient_name='Noack Stiftung & Co. KG'"
+   ]
+  ],
+  [
+   "inv-0055",
+   4,
+   [
+    "FN recipient_name='Pieper'",
+    "FN recipient_address='Schmidtkering 569, 88879 Nauen'",
+    "FN currency='EUR'",
+    "FN payment_terms='Zahlbar innerhalb von 14 Tagen ohne Abzug.'"
+   ]
+  ],
+  [
+   "inv-0076",
+   4,
+   [
+    "FP issuer_name='Keudel GmbH'",
+    "FP recipient_name='Pohl'",
+    "FN issuer_name='Pohl'",
+    "FN recipient_name='Keudel GmbH'"
+   ]
+  ],
+  [
+   "inv-0096",
+   4,
+   [
+    "FP issuer_name='Wagner Stroh GmbH'",
+    "FP recipient_name='Tlustek Spieß GmbH'",
+    "FN issuer_name='Tlustek Spieß GmbH'",
+    "FN recipient_name='Wagner Stroh GmbH'"
+   ]
+  ],
+  [
+   "inv-0062",
+   3,
+   [
+    "FP recipient_address='Stiffele.G., Radelweg21/19, 98225Chemnitz'",
+    "FN recipient_address='Roswitha-Pergande-Straße 7, 86790 Suhl'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0075",
+   3,
+   [
+    "FN recipient_name='Scheibe'",
+    "FN recipient_address='Kristine-Hering-Allee 12/79, 61014 Oranienburg'",
+    "FN currency='EUR'"
+   ]
+  ]
+ ]
+}
