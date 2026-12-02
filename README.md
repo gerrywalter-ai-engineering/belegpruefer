@@ -24,6 +24,33 @@ contract review, an answer without evidence is worthless. That is the gap this a
 | Cost per invoice | < 0.02 USD | **0.00055 USD** |
 | Latency p95 | < 15 s | invoices 10.0 s · contracts 20.9 s ✗ (extra risk call) |
 
+The held-out run used v2. The seller and address checks added afterwards (v4) were measured on the
+dev split and on real invoices only, so the test split stays untouched.
+
+### Real invoices (v4)
+
+41 distinct real ZUGFeRD / Factur-X invoices from the public
+[ZUGFeRD corpus](https://github.com/ZUGFeRD/corpus) (Apache-2.0), produced by ten different
+invoicing tools. Ground truth comes from the structured invoice embedded in each PDF: a field is
+scored only if its XML value is also printed on the page (586 fields). Build it with
+`python -m belegpruefer.evals.real_invoices`.
+
+| Metric | Result |
+| --- | --- |
+| Field F1 | **0.920** (precision 0.94 · recall 0.90) |
+| Invoice number / invoice date | 0.986 / 0.985 |
+| Seller / recipient name | 0.937 / 0.937 |
+| Net / VAT / gross total | 0.917 / 0.904 / 0.849 |
+| Evidence precision | **0.950** |
+| Hallucination rate | 2.4 % |
+| Cost per invoice | 0.00075 USD · p95 latency 13.3 s |
+
+The real invoices also showed where the rule engine was too strict: on correct invoices it reported
+143 problems. Invoices with several VAT rates have no single rate, the service date is often left
+out when it equals the invoice date, and VAT IDs from countries the rules did not know were called
+invalid. After the fixes, 25 findings remain on the correct invoices, mostly the made-up IBANs of
+sample invoices (correctly reported) and missing service dates (now a warning).
+
 ### Offline with a small local model
 
 `qwen2.5:1.5b` via Ollama on a laptop CPU (i7-1165G7), 6 dev invoices, nothing leaves the machine:
@@ -55,6 +82,8 @@ took up to 11 minutes per invoice.
 | v2, 40-doc subset | 40 | 0.908 | 0.977 | 0.988 | 4.1 % | 1.000 | $0.00067 | 16.3 s |
 | v2 without retry, same 40 | 40 | 0.907 | 0.977 | 0.986 | 4.7 % | 1.000 | $0.00057 | 9.9 s |
 | `gpt-4.1-mini`, same 40 | 40 | **0.983** | 1.000 | 0.986 | **0.6 %** | 1.000 | $0.00216 | 36.9 s |
+| v3: + seller check | 139 | 0.952 | 0.985 | 0.990 | **1.0 %** | 0.969 | $0.00065 | 18.6 s |
+| v4: + recipient address check | 139 | **0.955** | 0.985 | 0.990 | 1.2 % | 0.969 | $0.00065 | 17.5 s |
 
 ![cost vs. quality](docs/cost-vs-quality.png)
 
@@ -70,12 +99,20 @@ took up to 11 minutes per invoice.
 - **The retry** fixes little on this data (4.7 % → 4.1 % hallucination on 40 docs) and adds latency.
 - **`gpt-4.1-mini`** solves almost all remaining errors at 3× the cost, still 10× under the cost target.
 
-**Error analysis.** Nearly all remaining invoice errors are one pattern: **seller and recipient
-swapped** when the seller is a short name ("Werner") and the recipient a "GmbH". These are real
-values from the wrong place, so a grounding check cannot catch them, and they make up most of the
-2.7 % "hallucination" rate. The next fix is deterministic: the seller is the company in the same
-block as the VAT ID and the IBAN. Scans lose 11 points of F1 mainly because OCR drops spaces and
-diacritics in names and addresses.
+**Error analysis and fixes.** After v2 nearly all remaining invoice errors were one pattern:
+**seller and recipient swapped** when the seller is a short name ("Werner") and the recipient a
+"GmbH". These are real values from the wrong place, so a grounding check cannot catch them.
+
+- **v3, seller check (deterministic):** the seller is the company named next to the VAT ID, tax
+  number or bank details. On ground truth it repairs 148 of 150 deliberately swapped invoices and
+  swaps one correct invoice by mistake. Dev hallucination rate 2.8 % → 1.0 %, seller name F1
+  0.76 → 0.98, invoice F1 0.927 → 0.952.
+- **v4, recipient address check:** the model often took the seller's footer address as the
+  recipient address. The window address (DIN 5008) sits right under the recipient name, so that
+  address replaces a seller address or fills a missing one; a different plausible address (e.g. a
+  delivery address) is kept. It never changed a correct address on synthetic or real data.
+  Recipient address F1 0.57 → 0.69.
+- Scans lose about 11 points of F1, mainly because OCR drops spaces and diacritics in names.
 
 ## What the agent does
 
@@ -183,7 +220,7 @@ the offline profile with a 7B model on a free GPU.
 ## Tests
 
 ```bash
-uv run pytest            # 88 tests: rules (100 % branch coverage, enforced in CI), grounding,
+uv run pytest            # 97 tests: rules (100 % branch coverage, enforced in CI), grounding,
                          # pipeline, API, generators, offline guarantee with blocked network
 uv run ruff check . && uv run mypy
 ```
@@ -207,7 +244,7 @@ docs/          spec.md, phase-plan.md
 ## Status
 
 Built along the [phase plan](docs/phase-plan.md): data and harness, baseline, grounding and rules,
-experiments, API and UI are done. Open: real documents in the eval set, OpenRouter chaos test
+experiments, API and UI are done; real invoices are in the eval set. Open: real contracts, OpenRouter chaos test
 (needs a key), threshold sweep, public live demo.
 
 ## License

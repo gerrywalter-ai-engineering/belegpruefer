@@ -32,7 +32,7 @@
 - Harness: field F1, evidence precision, hallucination rate, error-detection recall, risk recall,
   ECE, review share, cost, latency; JSON + Markdown reports with commit and prompt hash.
 - Gate met: dummy = 0.0, oracle = 1.0 on every metric.
-- Open: real documents (public sample invoices, CUAD contracts).
+- Real invoices: 41 distinct ZUGFeRD / Factur-X invoices with ground truth from the embedded XML (`evals/real_invoices.py`). Open: real contracts (e.g. CUAD).
 
 ## Phase 2 – Baseline pipeline ✅
 - Parsing with PyMuPDF (lines, table rows joined), OCR fallback with RapidOCR (docTR replaced: lighter, CPU only).
