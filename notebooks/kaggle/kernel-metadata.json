@@ -1,0 +1,15 @@
+{
+ "id": "KAGGLE_USERNAME/belegpruefer-offline-eval",
+ "title": "Belegpruefer offline eval",
+ "code_file": "belegpruefer_offline_eval.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": []
+}
