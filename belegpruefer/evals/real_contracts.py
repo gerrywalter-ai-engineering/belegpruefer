@@ -28,7 +28,7 @@ from pathlib import Path
 
 import pymupdf
 
-from belegpruefer.evals.generators import SEARCH_FLAGS, GroundTruth, GTField, _long_rects
+from belegpruefer.evals.generators import SEARCH_FLAGS, GroundTruth, GTField
 from belegpruefer.normalize import parse_days, parse_months
 
 csv.field_size_limit(10_000_000)
@@ -70,15 +70,27 @@ def party_names(answer: str | None) -> list[str]:
 def _find(doc: pymupdf.Document, text: str) -> tuple[str, int, list[list[float]]] | None:
     """Locate a labelled span: the whole span when short, else its first and last words."""
     text = re.sub(r"\s+", " ", text).strip()
-    probes = [text] if len(text) <= 80 else []
-    for page_no, page in enumerate(doc, start=1):
-        for probe in probes:
-            rects = page.search_for(probe, flags=SEARCH_FLAGS)
+    words = text.split()
+    if len(text) <= 80:
+        for page_no, page in enumerate(doc, start=1):
+            rects = page.search_for(text, flags=SEARCH_FLAGS)
             if rects:
-                return probe, page_no, [_box(r) for r in rects[:2]]
-        rects = _long_rects(page, text)
-        if rects:
-            return text, page_no, [_box(r) for r in rects]
+                return text, page_no, [_box(r) for r in rects[:2]]
+        if len(words) < 5:
+            return None
+    # Long clauses: a short opening ("This Agreement") occurs everywhere, so the first five and the
+    # last five words must both be found on the same page, the end below the start.
+    head_probe, tail_probe = " ".join(words[:5]), " ".join(words[-5:])
+    for page_no, page in enumerate(doc, start=1):
+        head = page.search_for(head_probe, flags=SEARCH_FLAGS)
+        tail = page.search_for(tail_probe, flags=SEARCH_FLAGS)
+        if head and tail:
+            below = [t for t in tail if t.y0 >= head[0].y0 - 1] or tail
+            return text, page_no, [_box(head[0]), _box(min(below, key=lambda t: t.y0))]
+    for page_no, page in enumerate(doc, start=1):  # clause runs over a page break: its start counts
+        head = page.search_for(" ".join(words[:7]), flags=SEARCH_FLAGS)
+        if head:
+            return text, page_no, [_box(head[0])]
     return None
 
 

@@ -100,11 +100,13 @@ def recipient_address_from_layout(doc: ParsedDocument, recipient_name: str) -> t
     occ = [o for o in _occurrences(doc, recipient_name) if not any(abs(o - m) <= NEAR for m in markers)]
     for o in occ:
         name_block = doc.blocks[o]
+        # Same column: left edges aligned, or right edges aligned (address block set flush right).
+        # Two header columns interleave in reading order, so look a few more blocks ahead.
         below = [
             b
-            for b in doc.blocks[o + 1 : o + 6]
+            for b in doc.blocks[o + 1 : o + 9]
             if b.page == name_block.page
-            and abs(b.bbox[0] - name_block.bbox[0]) < 25
+            and (abs(b.bbox[0] - name_block.bbox[0]) < 25 or abs(b.bbox[2] - name_block.bbox[2]) < 25)
             and 0 < b.bbox[1] - name_block.bbox[1] < 60
         ]
         for i, b in enumerate(below[:3]):

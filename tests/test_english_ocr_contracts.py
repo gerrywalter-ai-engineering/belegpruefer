@@ -186,3 +186,73 @@ def test_cuad_helpers() -> None:
         "PSiTech Corporation",
         "Empirical Ventures, Inc",
     ]
+
+
+def test_region_from_amounts_tax_id_and_document_text() -> None:
+    # a scan where the model found no currency field: symbols, EIN and wording still decide
+    assert rules.detect_region([F("gross_total", "$1,088.75")]) == "US"
+    assert rules.detect_region([F("gross_total", "£3,744.00")]) == "UK"
+    assert rules.detect_region([F("issuer_tax_number", "12-3456789")]) == "US"
+    assert rules.detect_region([], "INVOICE Bill To: Globex Sales Tax (8.25%) ACH routing") == "US"
+    assert rules.detect_region([], "VAT INVOICE VAT Reg No. sort code 20-00-00") == "UK"
+    assert rules.detect_region([], "Rechnung zzgl. 19 % USt. Steuernummer, Bill to") == "DE"
+    assert rules.detect_region([], "") == "DE"
+
+
+def test_recipient_address_in_a_right_aligned_block() -> None:
+    from belegpruefer.pipeline import roles
+    from belegpruefer.schemas import Block, ParsedDocument
+
+    blocks = [
+        Block(id=0, page=1, bbox=(50, 50, 200, 60), text="Acme Supplies Ltd"),
+        Block(id=1, page=1, bbox=(420, 50, 545, 60), text="Globex Trading"),  # flush right, different widths
+        Block(id=2, page=1, bbox=(50, 62, 180, 72), text="1 Mill Lane"),
+        Block(id=3, page=1, bbox=(400, 62, 545, 72), text="22 Harbour Road"),
+        Block(id=4, page=1, bbox=(50, 74, 170, 84), text="Leeds LS1 4AP"),
+        Block(id=5, page=1, bbox=(430, 74, 545, 84), text="Bristol BS1 5TR"),
+        Block(id=6, page=1, bbox=(50, 700, 545, 710), text="Acme Supplies Ltd · VAT Reg No. GB 123 4567 89"),
+    ]
+    doc = ParsedDocument(blocks=blocks, page_sizes=[(595, 842)], source="text_layer", sha256="x")
+    fields = [F("issuer_name", "Acme Supplies Ltd"), F("recipient_name", "Globex Trading"),
+              F("issuer_address", "1 Mill Lane, Leeds LS1 4AP"), F("recipient_address", "1 Mill Lane, Leeds LS1 4AP")]  # fmt: skip
+    assert roles.fix_recipient_address(doc, fields)
+    addr = next(f for f in fields if f.name == "recipient_address")
+    assert addr.value == "22 Harbour Road, Bristol BS1 5TR"
+
+
+def test_verifier_understands_english_contract_wording() -> None:
+    from belegpruefer.normalize import durations
+    from belegpruefer.pipeline.grounding import value_supported
+
+    assert durations("renews for successive one (1) year terms unless notice is given ninety (90) days prior") == {
+        "12m",
+        "90d",
+    }
+    assert value_supported("notice_period", "60 days", "at least sixty (60) days prior to the end of the term")
+    assert value_supported("renewal_period", "one (1) calendar year", "for one (1) additional calendar year")
+    assert not value_supported("notice_period", "60 days", "within thirty (30) days")
+    assert value_supported("contract_start", "September 7, 1999", "made as of this 7th day of September, 1999")
+    assert value_supported("vat_rate", "8.875", "Sales Tax (8.875%)") and value_supported(
+        "currency", "GBP", "£3,744.00"
+    )
+
+
+def test_model_risk_must_be_backed_by_its_quote() -> None:
+    from belegpruefer.pipeline.run import risk_plausible
+    from belegpruefer.schemas import Evidence, RiskFlag
+
+    def flag(code: str, quote: str) -> RiskFlag:
+        return RiskFlag(
+            code=code, message="", source="model", evidence=[Evidence(page=1, bbox=(0, 0, 1, 1), quote=quote)]
+        )
+
+    assert not risk_plausible(
+        flag("auto_renewal_over_12_months", "renews automatically for successive one (1) year terms")
+    )
+    assert risk_plausible(
+        flag("auto_renewal_over_12_months", "renews automatically for additional two (2) year periods")
+    )
+    assert not risk_plausible(flag("liability_capped_to_fees", "neither party is liable for consequential damages"))
+    assert risk_plausible(flag("liability_capped_to_fees", "liability shall not exceed the fees paid"))
+    assert not risk_plausible(flag("unilateral_price_adjustment", "this agreement may be amended in writing"))
+    assert risk_plausible(flag("missing_dpa", "anything"))

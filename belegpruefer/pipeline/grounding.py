@@ -21,12 +21,13 @@ from belegpruefer.normalize import (
     BOOL_FIELDS,
     DATE_FIELDS,
     MONTH_FIELDS,
+    durations,
     norm_iban,
     norm_text,
     norm_vat_id,
     parse_amount,
     parse_date,
-    parse_months,
+    parse_rate,
 )
 from belegpruefer.schemas import (
     REPEATABLE_FIELDS,
@@ -61,6 +62,9 @@ def value_supported(field: str, value: str, quote: str) -> bool:
     if field in DATE_FIELDS:
         d = parse_date(value)
         return d is not None and d == parse_date(quote)
+    if field == "vat_rate":
+        r = parse_rate(value)
+        return r is not None and r in {parse_rate(m) for m in re.findall(r"\d+(?:[.,]\d+)?", quote)}
     if field in AMOUNT_FIELDS:
         a = parse_amount(value)
         if a is None:
@@ -68,8 +72,9 @@ def value_supported(field: str, value: str, quote: str) -> bool:
         found = {parse_amount(m) for m in re.findall(r"\d[\d.,]*", quote)}
         return a in found
     if field in MONTH_FIELDS:
-        n = parse_months(value)
-        return n is not None and n == parse_months(quote)
+        # any duration the value states must be stated in the quote ("60 days", "one (1) calendar year")
+        wanted = durations(value)
+        return bool(wanted) and wanted <= durations(quote)
     if field in BOOL_FIELDS:
         return True  # yes/no is a judgement about the quote; the quote itself must exist
     if field == "iban":
@@ -79,7 +84,13 @@ def value_supported(field: str, value: str, quote: str) -> bool:
     if field in {"currency", "price_interval"}:
         v = norm_text(value)
         q = norm_text(quote)
-        aliases = {"eur": ("eur", "€", "euro"), "month": ("month", "monat"), "year": ("year", "jahr", "annual")}
+        aliases = {
+            "eur": ("eur", "€", "euro"),
+            "gbp": ("gbp", "£", "pound"),
+            "usd": ("usd", "$", "dollar"),
+            "month": ("month", "monat"),
+            "year": ("year", "jahr", "annual"),
+        }
         return any(a in q for a in aliases.get(v, (v,)))
     return fuzz.partial_ratio(norm_text(value), norm_text(quote)) >= 85
 

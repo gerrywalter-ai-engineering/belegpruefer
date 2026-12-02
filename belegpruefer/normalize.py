@@ -93,11 +93,14 @@ def parse_date(value: str | None, *, dayfirst: bool = True) -> date | None:
         first_is_day = a > 12 or (b <= 12 and dayfirst)
         d, mo = (a, b) if first_is_day else (b, a)
     else:
+        # Contract style: "the 7th day of September, 1999", "1st of June 2026", "June 1st, 2026"
+        v = re.sub(r"(\d{1,2})(?:st|nd|rd|th)?\s+(?:day\s+)?of\s+", r"\1 ", v)
+        v = re.sub(r"(\d{1,2})(?:st|nd|rd|th)\b", r"\1", v)
         m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})", v)
         if m:
             d, mo, y = (int(x) for x in m.groups())
         else:
-            m = re.search(r"(\d{1,2})\.?\s+([a-zäö]+)\.?\s+(\d{4})", v)
+            m = re.search(r"(\d{1,2})\.?\s+([a-zäö]+)\.?,?\s+(\d{4})", v)
             if m and m.group(2) in _MONTHS:
                 d, mo, y = int(m.group(1)), _MONTHS[m.group(2)], int(m.group(3))
             else:
@@ -111,17 +114,45 @@ def parse_date(value: str | None, *, dayfirst: bool = True) -> date | None:
         return None
 
 
+# Words that may sit between a number and its unit: "one (1) calendar year", "two additional years".
+_FILL = r"\s*\)?\s*(?:(?:calendar|full|consecutive|additional|successive|contract|business)\s+)*"
+_UNIT = r"(months?|monate?n?|years?|jahre?n?|weeks?|wochen|days?|tagen?)\b"
+
+
+def durations(text: str | None) -> set[str]:
+    """Every duration in a text, canonical: months as 'Nm' (years x 12), days as 'Nd'.
+    'renews for successive one (1) year terms unless notice is given ninety (90) days prior'
+    -> {'12m', '90d'}."""
+    if not text:
+        return set()
+    v = text.lower()
+    words = "|".join(re.escape(w) for w in sorted(_NUMBER_WORDS, key=len, reverse=True))
+    out = set()
+    for m in re.finditer(rf"(\d+|\b(?:{words})\b){_FILL}{_UNIT}", v):
+        n = int(m.group(1)) if m.group(1).isdigit() else _NUMBER_WORDS[m.group(1)]
+        unit = m.group(2)
+        if unit.startswith(("day", "tag")):
+            out.add(f"{n}d")
+        elif unit.startswith(("year", "jahr")):
+            out.add(f"{n * 12}m")
+        elif unit.startswith(("week", "woche")):
+            out.add(f"{max(1, round(n / 4.345))}m")
+        else:
+            out.add(f"{n}m")
+    return out
+
+
 def parse_months(value: str | None) -> int | None:
     """'3 months', 'three (3) months', '12 Monate', '1 year', '2 Jahre' -> months."""
     if not value:
         return None
     v = value.lower()
-    m = re.search(r"(\d+)\s*\)?\s*(months?|monate?n?|years?|jahre?n?|weeks?|wochen)", v)
+    m = re.search(rf"(\d+){_FILL}(months?|monate?n?|years?|jahre?n?|weeks?|wochen)", v)
     n: int | None = int(m.group(1)) if m else None
     unit = m.group(2) if m else ""
     if n is None:
         for word, num in _NUMBER_WORDS.items():
-            m2 = re.search(rf"\b{word}\b\s*(months?|monate?n?|years?|jahre?n?|weeks?|wochen)", v)
+            m2 = re.search(rf"\b{word}\b{_FILL}(months?|monate?n?|years?|jahre?n?|weeks?|wochen)", v)
             if m2:
                 n, unit = num, m2.group(1)
                 break

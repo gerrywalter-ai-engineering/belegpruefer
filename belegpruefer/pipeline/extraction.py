@@ -62,7 +62,8 @@ FIELD_GUIDE = {
     "price_amount": "fee amount (number only, as written)",
     "price_interval": "fee interval: month or year",
     "price_adjustment_clause": "the sentence that says how fees can be changed",
-    "liability_cap": "the sentence that limits the provider's liability",
+    "liability_cap": "the sentence that limits or caps liability (the provider's or either party's), e.g. "
+    "excludes indirect or consequential damages or caps damages at an amount or at the fees paid",
     "jurisdiction": "the country or state whose law governs the contract (e.g. Germany, England and Wales, New York)",
     "dpa_present": "yes if a data processing agreement (Art. 28 GDPR) is part of the contract, otherwise null",
 }

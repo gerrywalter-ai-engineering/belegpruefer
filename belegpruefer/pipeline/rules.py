@@ -60,24 +60,38 @@ US_STATE_ZIP = re.compile(r",\s*[A-Z]{2}\s+\d{5}(-\d{4})?\b")
 DE_POSTCODE = re.compile(r"(^|,\s*|\bD-)\d{5}\s+[A-ZÄÖÜ][a-zäöüß]")
 
 
-def detect_region(fields: list[ExtractedField]) -> Region:
-    """Which invoice rules apply. VAT ID prefix first, then currency, then address formats;
-    Germany is the default (the product started there)."""
+UK_TEXT = re.compile(r"£|\bGBP\b|\bVAT Reg|\bsort code\b|registered in england|\bcompanies house\b", re.IGNORECASE)
+US_TEXT = re.compile(r"\$|\bUSD\b|\bsales tax\b|\bEIN\b|\brouting\b|\bACH\b|\bbill to\b", re.IGNORECASE)
+DE_TEXT = re.compile(r"€|\bEUR\b|\bUSt|\bMwSt|\bRechnung|\bSteuernummer|\bIBAN DE", re.IGNORECASE)
+
+
+def detect_region(fields: list[ExtractedField], text: str = "") -> Region:
+    """Which invoice rules apply. VAT ID prefix first, then currency (field or symbol in the
+    amounts), then address formats, then the wording of the whole document (`text`), which still
+    works when a scan lost the currency field. Germany is the default."""
     vat_id = re.sub(r"[\s.\-]", "", _value(fields, "issuer_vat_id") or "").upper()
     if vat_id.startswith(("GB", "XI")):
         return "UK"
     if vat_id[:2].isalpha() and vat_id[:2] != "GB":
         return "DE"  # an EU VAT ID: EU rules (German profile)
+    amounts = " ".join(filter(None, (_value(fields, k) for k in ("gross_total", "net_total", "vat_amount"))))
     currency = CURRENCIES.get(norm_text(_value(fields, "currency")), "")
-    if currency == "gbp":
+    if currency == "gbp" or (not currency and "£" in amounts):
         return "UK"
-    if currency == "usd":
+    if currency == "usd" or (not currency and "$" in amounts):
         return "US"
+    if re.fullmatch(r"\d{2}-\d{7}", (_value(fields, "issuer_tax_number") or "").strip()):
+        return "US"  # EIN
     addresses = " ".join(filter(None, (_value(fields, "issuer_address"), _value(fields, "recipient_address"))))
     if UK_POSTCODE.search(addresses):
         return "UK"
     if US_STATE_ZIP.search(addresses):
         return "US"
+    if text:
+        votes = {"UK": len(UK_TEXT.findall(text)), "US": len(US_TEXT.findall(text)), "DE": len(DE_TEXT.findall(text))}
+        best = max(votes, key=lambda k: votes[k])
+        if votes[best] > 0 and best != "DE" and votes[best] > votes["DE"]:
+            return best  # type: ignore[return-value]
     return "DE"
 
 
