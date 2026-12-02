@@ -29,7 +29,8 @@ _MONTHS = {
 _NUMBER_WORDS = {
     "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
     "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "eighteen": 18, "twenty-four": 24,
-    "thirty-six": 36, "ein": 1, "einen": 1, "eine": 1, "zwei": 2, "drei": 3, "sechs": 6,
+    "thirty-six": 36, "thirty": 30, "sixty": 60, "ninety": 90, "forty-five": 45, "fourteen": 14,
+    "fifteen": 15, "one hundred twenty": 120, "one hundred eighty": 180, "ein": 1, "einen": 1, "eine": 1, "zwei": 2, "drei": 3, "sechs": 6,
     "zwölf": 12, "vierundzwanzig": 24,
 }  # fmt: skip
 
@@ -63,15 +64,36 @@ def parse_amount(value: str | None) -> Decimal | None:
         return None
 
 
-def parse_date(value: str | None) -> date | None:
+def parse_rate(value: str | None) -> Decimal | None:
+    """Tax rates: '8.875 %', '19,00 %', 'VAT @ 20%' -> Decimal. Never reads a separator as thousands."""
+    if value is None:
+        return None
+    m = re.search(r"\d+(?:[.,]\d+)?", value)
+    if not m:
+        return None
+    try:
+        d = Decimal(m.group(0).replace(",", "."))
+        return d.quantize(Decimal(1)) if d == d.to_integral_value() else d.normalize()
+    except InvalidOperation:
+        return None
+
+
+def parse_date(value: str | None, *, dayfirst: bool = True) -> date | None:
+    """ISO, '31.12.2026', '31/12/2026' (UK) or '12/31/2026' (US), '31 December 2026', 'December 31, 2026'.
+    Slash dates use `dayfirst` unless one of the two numbers is above 12."""
     if not value:
         return None
     v = value.strip().lower()
     m = re.search(r"(\d{4})-(\d{1,2})-(\d{1,2})", v)
+    slash = re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", v)
     if m:
         y, mo, d = (int(x) for x in m.groups())
+    elif slash:
+        a, b, y = (int(x) for x in slash.groups())
+        first_is_day = a > 12 or (b <= 12 and dayfirst)
+        d, mo = (a, b) if first_is_day else (b, a)
     else:
-        m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})", v) or re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", v)
+        m = re.search(r"(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{4})", v)
         if m:
             d, mo, y = (int(x) for x in m.groups())
         else:
@@ -112,6 +134,20 @@ def parse_months(value: str | None) -> int | None:
     return n
 
 
+def parse_days(value: str | None) -> int | None:
+    """'60 days', 'sixty (60) days', '30 Tage' -> days. None if the text gives no day count."""
+    if not value:
+        return None
+    v = value.lower()
+    m = re.search(r"(\d+)\s*\)?\s*(?:calendar\s+|business\s+)?(days?|tagen?)\b", v)
+    if m:
+        return int(m.group(1))
+    for word, num in sorted(_NUMBER_WORDS.items(), key=lambda kv: -len(kv[0])):
+        if re.search(rf"\b{word}\b\s*(?:calendar\s+|business\s+)?(days?|tagen?)\b", v):
+            return num
+    return None
+
+
 def norm_bool(value: str | None) -> bool | None:
     v = norm_text(value)
     if not v:
@@ -131,16 +167,26 @@ def norm_vat_id(value: str | None) -> str:
     return re.sub(r"[\s.\-]", "", value or "").upper()
 
 
-AMOUNT_FIELDS = frozenset({"line_item_net", "net_total", "vat_amount", "gross_total", "price_amount", "vat_rate"})
+AMOUNT_FIELDS = frozenset({"line_item_net", "net_total", "vat_amount", "gross_total", "price_amount"})
 DATE_FIELDS = frozenset({"invoice_date", "service_date", "contract_start"})
 MONTH_FIELDS = frozenset({"term", "minimum_term", "notice_period", "renewal_period"})
 BOOL_FIELDS = frozenset({"auto_renewal", "dpa_present"})
+
+
+CURRENCIES = {
+    "€": "eur", "eur": "eur", "euro": "eur", "euros": "eur",
+    "£": "gbp", "gbp": "gbp", "pound": "gbp", "pounds": "gbp", "pounds sterling": "gbp",
+    "$": "usd", "usd": "usd", "us$": "usd", "us dollar": "usd", "us dollars": "usd", "dollars": "usd",
+}  # fmt: skip
 
 
 def canonical(field: str, value: str | None) -> str:
     """One comparable string per field value, used by the eval harness."""
     if value is None:
         return ""
+    if field == "vat_rate":
+        r = parse_rate(value)
+        return f"{r:f}" if r is not None else norm_text(value)
     if field in AMOUNT_FIELDS:
         a = parse_amount(value)
         return str(a) if a is not None else norm_text(value)
@@ -149,7 +195,10 @@ def canonical(field: str, value: str | None) -> str:
         return d.isoformat() if d else norm_text(value)
     if field in MONTH_FIELDS:
         n = parse_months(value)
-        return f"{n}m" if n is not None else norm_text(value)
+        if n is not None:
+            return f"{n}m"
+        days = parse_days(value)
+        return f"{days}d" if days is not None else norm_text(value)
     if field in BOOL_FIELDS:
         b = norm_bool(value)
         return str(b).lower() if b is not None else norm_text(value)
@@ -159,7 +208,7 @@ def canonical(field: str, value: str | None) -> str:
         return norm_vat_id(value)
     if field == "currency":
         v = norm_text(value)
-        return "eur" if v in {"€", "eur", "euro"} else v
+        return CURRENCIES.get(v, v)
     return norm_text(value)
 
 
@@ -169,6 +218,10 @@ def values_match(field: str, predicted: str | None, expected: str | None) -> boo
     p, e = canonical(field, predicted), canonical(field, expected)
     if p == e:
         return True
+    if field in DATE_FIELDS:
+        # '03/04/2026' is ambiguous between UK and US order; accept either reading.
+        alt = parse_date(predicted, dayfirst=False)
+        return alt is not None and alt.isoformat() == e
     # Names and addresses: tolerate small layout differences (line breaks, commas).
     if field in {
         "issuer_name",

@@ -1,7 +1,8 @@
 """Build and load the eval dataset.
 
-    python -m belegpruefer.evals.dataset build            # 150 invoices + 50 contracts in data/
+    python -m belegpruefer.evals.dataset build            # 150 German invoices + 50 contracts in data/
     python -m belegpruefer.evals.dataset build --small    # 30 + 10 for quick runs and CI
+    python -m belegpruefer.evals.dataset build --lang en --out data_en   # 100 UK/US invoices
 
 The dataset is fully synthetic and deterministic (seed 42), so it is generated on demand
 instead of being committed. The dev/test split is derived from the document ID and the list of
@@ -29,6 +30,7 @@ from belegpruefer.evals.generators import invoice as invoice_gen
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DATA = Path("data")
 SPLIT_FILE = ROOT / "datasets" / "split.json"
+SPLIT_FILE_EN = ROOT / "datasets" / "split_en.json"
 SEED = 42
 
 
@@ -98,6 +100,37 @@ def build(
     return gts
 
 
+def build_en(out_dir: Path, n_invoices: int = 100, scan_share: float = 0.15, seed: int = SEED) -> list[GroundTruth]:
+    """English invoices (UK and US) with the same error and duplicate mix as the German set."""
+    from belegpruefer.evals.generators import invoice_en
+
+    rng = random.Random(seed + 1000)
+    fakers = invoice_en.fakers_en(seed)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    gts: list[GroundTruth] = []
+    originals: dict[str, list[GroundTruth]] = {"dev": [], "test": []}
+    n_dupes = max(1, round(n_invoices * 0.05))
+    dupe_slots = set(rng.sample(range(n_invoices // 3, n_invoices), n_dupes))
+    for i in range(n_invoices):
+        doc_id = f"en-inv-{i:04d}"
+        split = split_of(doc_id)
+        errors: list[str] = []
+        duplicate_of = None
+        if i in dupe_slots and originals[split]:
+            duplicate_of = rng.choice(originals[split]).meta
+        elif rng.random() < 0.5:
+            errors = rng.sample(invoice_en.ERRORS_UK, 2 if rng.random() < 0.15 else 1)
+        pdf, gt = invoice_en.generate(i, rng, fakers, errors=errors, duplicate_of=duplicate_of)
+        if not duplicate_of and not gt.errors:
+            originals[split].append(gt)
+        if rng.random() < scan_share:
+            pdf = scan_augment(pdf, rng)
+            gt.variant = "scan"
+        write_pair(out_dir, gt, pdf)
+        gts.append(gt)
+    return gts
+
+
 @dataclass
 class Item:
     id: str
@@ -136,7 +169,7 @@ def load(
     return items
 
 
-def freeze_split(gts: list[GroundTruth]) -> dict[str, Any]:
+def freeze_split(gts: list[GroundTruth], path: Path = SPLIT_FILE) -> dict[str, Any]:
     test_ids = sorted(g.id for g in gts if split_of(g.id) == "test")
     payload = {
         "test_ids": test_ids,
@@ -144,8 +177,8 @@ def freeze_split(gts: list[GroundTruth]) -> dict[str, Any]:
         "n_total": len(gts),
         "seed": SEED,
     }
-    SPLIT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    SPLIT_FILE.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
     return payload
 
 
@@ -154,10 +187,14 @@ def main() -> None:
     ap.add_argument("cmd", choices=["build"])
     ap.add_argument("--out", type=Path, default=DEFAULT_DATA)
     ap.add_argument("--small", action="store_true")
+    ap.add_argument("--lang", choices=["de", "en"], default="de", help="de: German invoices, en: UK/US invoices")
     a = ap.parse_args()
-    gts = build(a.out, *((30, 10) if a.small else (150, 50)))
+    if a.lang == "en":
+        gts = build_en(a.out, 20 if a.small else 100)
+    else:
+        gts = build(a.out, *((30, 10) if a.small else (150, 50)))
     if not a.small:
-        info = freeze_split(gts)
+        info = freeze_split(gts, SPLIT_FILE_EN if a.lang == "en" else SPLIT_FILE)
         print(f"split frozen: {len(info['test_ids'])} test documents, sha256 {info['sha256'][:12]}")
     inv = [g for g in gts if g.doc_type == "invoice"]
     print(

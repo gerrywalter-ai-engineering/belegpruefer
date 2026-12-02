@@ -118,7 +118,9 @@ def score(gt: GroundTruth, res: DocumentResult) -> DocScore:
         flagged = {r.code for r in res.risk_flags} if s.classified_ok else set()
         s.risks_expected = len(gt.risks)
         s.risks_found = len(set(gt.risks) & flagged)
-        s.risk_false_alarms = len((flagged & RISKS) - set(gt.risks))
+        # Real contracts only label some risks; flags of other kinds are neither hits nor false alarms.
+        pool = set(gt.meta.get("risks_scored") or RISKS)
+        s.risk_false_alarms = len((flagged & pool) - set(gt.risks))
     return s
 
 

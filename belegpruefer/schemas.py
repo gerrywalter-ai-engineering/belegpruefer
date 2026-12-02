@@ -77,6 +77,7 @@ class ParsedDocument(BaseModel):
     page_sizes: list[tuple[float, float]]
     source: Literal["text_layer", "ocr", "empty"]
     sha256: str
+    ocr_engine: str = ""  # rapidocr (local) or mistral (cloud API) when source == "ocr"
 
     def text(self) -> str:
         return "\n".join(b.text for b in self.blocks)
@@ -141,6 +142,7 @@ class DocumentResult(BaseModel):
     latency_ms: int = 0
     profile: str = ""
     parse_source: str = ""
+    region: str = ""  # invoice rules applied: DE, UK or US
 
     @property
     def cost_usd(self) -> float:

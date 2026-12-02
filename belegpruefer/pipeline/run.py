@@ -61,7 +61,12 @@ def process_parsed(
     opts = opts or Options()
     started = time.monotonic()
     doc_type, calls = extraction.classify(doc, llm, opts.classify)
-    result = DocumentResult(doc_type=doc_type, fields=[], profile=getattr(llm, "profile", ""), parse_source=doc.source)
+    result = DocumentResult(
+        doc_type=doc_type,
+        fields=[],
+        profile=getattr(llm, "profile", ""),
+        parse_source=f"ocr:{doc.ocr_engine}" if doc.ocr_engine else doc.source,
+    )
     if doc_type == "unknown" or not doc.blocks:
         result.calls = calls
         result.latency_ms = int((time.monotonic() - started) * 1000)
@@ -77,7 +82,9 @@ def process_parsed(
         if opts.seller_check:
             roles.fix_roles(doc, result.fields)
             roles.fix_recipient_address(doc, result.fields)
-        result.findings = rules.check_invoice(result.fields, registry=registry, doc_id=doc_id)
+        region = rules.detect_region(result.fields)
+        result.region = region
+        result.findings = rules.check_invoice(result.fields, registry=registry, doc_id=doc_id, region=region)
     else:
         result.findings = rules.check_contract(result.fields, today=opts.today)
         flags: list[RiskFlag] = rules.contract_risks(result.fields)

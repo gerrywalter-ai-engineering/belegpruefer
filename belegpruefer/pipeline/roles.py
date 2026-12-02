@@ -18,7 +18,9 @@ from belegpruefer.schemas import ExtractedField, ParsedDocument
 
 SELLER_MARKERS = re.compile(
     r"\b(ust-?id|ust\.?-?idnr|umsatzsteuer-?id|vat id|steuer-?nr|steuernummer|st\.-nr|iban|bic|bankverbindung|"
-    r"amtsgericht|handelsregister|hrb|geschäftsführ)",
+    r"amtsgericht|handelsregister|hrb|geschäftsführ|"
+    r"vat reg|vat no|vat number|company (reg|no|number)|registered in|sort code|account (no|number)|routing|"
+    r"tax id|ein:|bank details|payment details)",
     re.IGNORECASE,
 )
 NEAR = 3  # blocks
@@ -84,7 +86,11 @@ def fix_roles(doc: ParsedDocument, fields: list[ExtractedField]) -> bool:
     return True
 
 
-POSTCODE_CITY = re.compile(r"^\s*(D-)?\d{4,5}\s+\S")
+POSTCODE_CITY = re.compile(
+    r"^\s*(D-)?\d{4,5}\s+\S"  # DE: 69469 Weinheim
+    r"|^[A-Za-z .'-]+\s[A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2}\s*$"  # UK: Leeds LS1 4AP
+    r"|^[A-Za-z .'-]+,\s*[A-Z]{2}\s+\d{5}(-\d{4})?\s*$"  # US: Austin, TX 78701
+)
 
 
 def recipient_address_from_layout(doc: ParsedDocument, recipient_name: str) -> tuple[str, list[int]] | None:

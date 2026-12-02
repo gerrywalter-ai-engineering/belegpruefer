@@ -29,37 +29,41 @@ from belegpruefer.schemas import (
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
 
 FIELD_GUIDE = {
-    "invoice_number": "the invoice number (Rechnungsnummer)",
-    "invoice_date": "date the invoice was issued (Rechnungsdatum, Datum)",
-    "service_date": "date of supply or end of the service period (Leistungsdatum, Lieferdatum, Ausführungsdatum)",
+    "invoice_number": "the invoice number (Invoice No., Rechnungsnummer)",
+    "invoice_date": "date the invoice was issued (Invoice Date, Date, Rechnungsdatum)",
+    "service_date": "date of supply or end of the service period (Tax point, Date of supply, Service period, Leistungsdatum, "
+    "Lieferdatum, Ausführungsdatum)",
     "issuer_name": "company name of the seller who issued the invoice. Find it in the footer line that also "
-    "holds the VAT ID or tax number and the bank details. Name only, without address",
+    "holds the VAT ID, tax number or company number and the bank details (or the letterhead with them). "
+    "Name only, without address",
     "issuer_address": "street and city of the seller (from the same footer line as issuer_name)",
-    "issuer_vat_id": "VAT ID of the issuer (USt-IdNr., e.g. DE123456789)",
-    "issuer_tax_number": "tax number of the issuer (Steuernummer, e.g. 12/345/67890)",
-    "recipient_name": "name of the customer the invoice is addressed to: the address block in the header "
+    "issuer_vat_id": "VAT ID / VAT registration number of the issuer (VAT Reg No., USt-IdNr., e.g. GB123456789, "
+    "DE123456789)",
+    "issuer_tax_number": "tax number of the issuer (Steuernummer, e.g. 12/345/67890; US: EIN / Tax ID)",
+    "recipient_name": "name of the customer the invoice is addressed to (Bill To, Invoice To): the address block in the header "
     "whose name is NOT the seller's name from the footer. Name only",
     "recipient_address": "street and city of the customer (recipient), not of the seller",
     "line_item_net": "(repeat) net amount of one line item, from the last amount column of the item table",
-    "net_total": "total net amount (Nettobetrag, Summe netto, Zwischensumme)",
-    "vat_rate": "VAT rate in percent (e.g. 19)",
-    "vat_amount": "VAT amount (Umsatzsteuer, MwSt.)",
-    "gross_total": "gross total to pay (Gesamtbetrag, Brutto, Rechnungsbetrag, Zu zahlen)",
-    "currency": "currency of the amounts as written next to the total (EUR or €); cite the total line",
-    "payment_terms": "payment terms sentence (Zahlungsziel, zahlbar innerhalb ...)",
-    "iban": "IBAN of the bank account for payment",
+    "net_total": "total net amount (Subtotal, Net total, Nettobetrag, Summe netto, Zwischensumme)",
+    "vat_rate": "VAT or sales tax rate in percent (e.g. 20, 19, 8.25)",
+    "vat_amount": "VAT or sales tax amount (VAT, Sales Tax, Umsatzsteuer, MwSt.)",
+    "gross_total": "gross total to pay (Total, Total due, Amount due, Balance due, Gesamtbetrag, Brutto, "
+    "Rechnungsbetrag, Zu zahlen)",
+    "currency": "currency of the amounts as written next to the total (EUR, €, GBP, £, USD, $); cite the total line",
+    "payment_terms": "payment terms sentence (Payment terms, Net 30, due within ..., Zahlungsziel, zahlbar innerhalb ...)",
+    "iban": "IBAN of the bank account for payment (only an IBAN, not a US account or routing number)",
     "party": "(repeat) company name of one contracting party, name only, without city or role",
     "contract_start": "date the contract takes effect",
     "term": "initial term of the contract (e.g. 24 months)",
     "minimum_term": "minimum term",
-    "notice_period": "notice period for termination (e.g. 3 months)",
+    "notice_period": "notice period for termination or for stopping the renewal (e.g. 3 months, 60 days), as written",
     "auto_renewal": "yes or no: does the contract renew automatically? Cite the renewal clause.",
     "renewal_period": "length of each automatic renewal",
     "price_amount": "fee amount (number only, as written)",
     "price_interval": "fee interval: month or year",
     "price_adjustment_clause": "the sentence that says how fees can be changed",
     "liability_cap": "the sentence that limits the provider's liability",
-    "jurisdiction": "country whose law governs the contract",
+    "jurisdiction": "the country or state whose law governs the contract (e.g. Germany, England and Wales, New York)",
     "dpa_present": "yes if a data processing agreement (Art. 28 GDPR) is part of the contract, otherwise null",
 }
 
@@ -94,7 +98,9 @@ def render_blocks(blocks: list[Block]) -> str:
 
 # --- classification -----------------------------------------------------------------------
 
-INVOICE_HINTS = r"\b(rechnung|invoice|ust|mwst|umsatzsteuer|iban|netto|brutto|zahlbar)\b"
+INVOICE_HINTS = (
+    r"\b(rechnung|invoice|ust|mwst|umsatzsteuer|iban|netto|brutto|zahlbar|vat|subtotal|bill to|amount due|sales tax)\b"
+)
 CONTRACT_HINTS = r"\b(agreement|vertrag|terminat|liability|governed|notice|renew|party|parties)\b"
 
 

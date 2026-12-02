@@ -195,6 +195,8 @@ def main(argv: list[str] | None = None) -> None:
     meta = {
         "extractor": a.extractor,
         "profile": a.profile if a.extractor == "llm" else "-",
+        "ocr_engine": __import__("belegpruefer.pipeline.parsing", fromlist=["x"]).ocr_engine_name(),
+        "data": str(a.data),
         "split": a.split,
         "commit": _commit(),
         "prompt_hash": prompt_hash(),

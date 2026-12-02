@@ -11,3 +11,7 @@ belegpruefer.db
 uploads/
 budget-ledger.json
 data_real/
+data_en/
+data_cuad/
+ocr-ledger.json
+.ocr-cache/
