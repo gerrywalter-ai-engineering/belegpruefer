@@ -24,7 +24,26 @@ contract review, an answer without evidence is worthless. That is the gap this a
 | Cost per invoice | < 0.02 USD | **0.00055 USD** |
 | Latency p95 | < 15 s | invoices 10.0 s · contracts 20.9 s ✗ (extra risk call) |
 
-<!-- OFFLINE -->
+### Offline with a small local model
+
+`qwen2.5:1.5b` via Ollama on a laptop CPU (i7-1165G7), 6 dev invoices, nothing leaves the machine:
+
+| | With verifier + retry | Without verifier |
+| --- | --- | --- |
+| Precision (shown values that are correct) | **0.81** | 0.72 |
+| Evidence precision (correct value points to the right place) | **0.96** | 0.71 |
+| Recall | 0.50 | **0.68** |
+| Field F1 | 0.61 | **0.70** |
+| Hallucination rate | 17.7 % | 18.8 % |
+| p95 latency | 127 s | 59 s |
+
+With a weak model the verifier does what it is built for: what is shown can be trusted and points
+to the right place. The price is recall, because the small model often cites the right value with a
+sloppy quote and the claim is rejected (38 rejected claims on 6 invoices). It does not lower the
+hallucination rate much, because the small model mostly takes real values from the wrong place.
+Larger offline runs (7B on a free Kaggle GPU) are prepared in
+[`notebooks/kaggle/`](notebooks/kaggle/belegpruefer_offline_eval.ipynb); `qwen2.5:3b` on this CPU
+took up to 11 minutes per invoice.
 
 ### Experiments (dev split)
 

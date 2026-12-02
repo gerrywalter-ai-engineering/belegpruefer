@@ -51,7 +51,7 @@
 - Confidence: grounding score, relocation penalty, rule consistency, threshold τ.
 
 ## Phase 4 – Experiments 🟡
-- Done: verifier ablation, retry ablation, gpt-4o-mini vs. gpt-4.1-mini, local Qwen 2.5 (1.5B / 3B),
+- Done: verifier ablation (cloud and local), retry ablation, gpt-4o-mini vs. gpt-4.1-mini, local Qwen 2.5 1.5B,
   digital vs. scanned invoices. Results: see the README.
 - Open: chaos test with OpenRouter fallback (needs an OpenRouter key), τ sweep, self-consistency,
   larger offline run on a Kaggle GPU (notebook in `notebooks/kaggle/`).

@@ -44,10 +44,11 @@ def plot(points: list[tuple[str, float, float]], out: Path) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    fig, ax = plt.subplots(figsize=(6.5, 4))
-    for name, cost, f1 in points:
-        ax.scatter(cost * 1000, f1, s=50)
-        ax.annotate(name, (cost * 1000, f1), textcoords="offset points", xytext=(6, 4), fontsize=8)
+    fig, ax = plt.subplots(figsize=(7, 4.4))
+    markers = "osD^vPX*"
+    for k, (name, cost, f1) in enumerate(points):
+        ax.scatter(cost * 1000, f1, s=60, marker=markers[k % len(markers)], label=f"{name} (F1 {f1:.2f})")
+    ax.legend(fontsize=7.5, loc="lower right", frameon=True)
     ax.set_xlabel("cost per document (USD x 1000; local models = 0)")
     ax.set_ylabel("field F1 (all documents)")
     ax.set_title("Belegprüfer: cost vs. quality")

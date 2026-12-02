@@ -1,0 +1,196 @@
+{
+ "meta": {
+  "extractor": "llm",
+  "profile": "offline-small",
+  "split": "dev",
+  "commit": "92c4022",
+  "prompt_hash": "2d58ee30fad4",
+  "seconds": 323.1,
+  "options": {
+   "verifier": false,
+   "retry": false,
+   "model_risks": true,
+   "tau": 0.7
+  },
+  "errors": []
+ },
+ "metrics": {
+  "all": {
+   "docs": 6,
+   "field_precision": 0.7188,
+   "field_recall": 0.6832,
+   "field_f1": 0.7005,
+   "evidence_precision": 0.7101,
+   "hallucination_rate": 0.1875,
+   "review_share": 0.2188,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 56983,
+   "latency_ms_p95": 59172,
+   "ece": 0.0667
+  },
+  "invoice": {
+   "docs": 6,
+   "field_precision": 0.7188,
+   "field_recall": 0.6832,
+   "field_f1": 0.7005,
+   "evidence_precision": 0.7101,
+   "hallucination_rate": 0.1875,
+   "review_share": 0.2188,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 56983,
+   "latency_ms_p95": 59172,
+   "ece": 0.0667,
+   "error_detection_recall": 0.75,
+   "error_false_alarms": 7
+  },
+  "contract": {
+   "docs": 0,
+   "field_precision": 0.0,
+   "field_recall": 0.0,
+   "field_f1": 0.0,
+   "evidence_precision": 0.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 0.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0,
+   "risk_recall": 0.0,
+   "risk_false_alarms": 0
+  },
+  "invoice_digital": {
+   "docs": 6,
+   "field_precision": 0.7188,
+   "field_recall": 0.6832,
+   "field_f1": 0.7005,
+   "evidence_precision": 0.7101,
+   "hallucination_rate": 0.1875,
+   "review_share": 0.2188,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 56983,
+   "latency_ms_p95": 59172,
+   "ece": 0.0667
+  },
+  "invoice_scan": {
+   "docs": 0,
+   "field_precision": 0.0,
+   "field_recall": 0.0,
+   "field_f1": 0.0,
+   "evidence_precision": 0.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 0.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0
+  },
+  "per_field_f1": {
+   "currency": 1.0,
+   "gross_total": 0.667,
+   "iban": 0.909,
+   "invoice_date": 1.0,
+   "invoice_number": 1.0,
+   "issuer_address": 0.5,
+   "issuer_name": 0.5,
+   "issuer_tax_number": 0.0,
+   "issuer_vat_id": 0.909,
+   "line_item_net": 0.706,
+   "net_total": 0.167,
+   "payment_terms": 0.667,
+   "recipient_address": 0.333,
+   "recipient_name": 0.0,
+   "service_date": 1.0,
+   "vat_amount": 1.0,
+   "vat_rate": 1.0
+  }
+ },
+ "worst": [
+  [
+   "inv-0000",
+   15,
+   [
+    "FP issuer_name='Trubin KGaA'",
+    "FP issuer_address='Tom-Schacht-Ring 2, Henschelplatz 218, 54235 Bremervörde'",
+    "FP recipient_name='Dowerg'",
+    "FP recipient_address='Henschelplatz 218, 00133 Regen'",
+    "FP net_total='1.206,66 €'",
+    "FP gross_total='1.499,32 €'"
+   ]
+  ],
+  [
+   "inv-0002",
+   11,
+   [
+    "FP issuer_name='Ortmann'",
+    "FP issuer_address='Fechnerring 938, Kramerring 1503, 96965 Dessau'",
+    "FP recipient_name='Henschel'",
+    "FP recipient_address='Kramerring 1503, 64139 Freudenstadt'",
+    "FP net_total='623,56 €'",
+    "FN issuer_name='Henschel'"
+   ]
+  ],
+  [
+   "inv-0009",
+   10,
+   [
+    "FP issuer_address='80112 Kemnath'",
+    "FP issuer_vat_id='46/719/37607'",
+    "FP issuer_tax_number='12/345/67890'",
+    "FP recipient_name='Jacob'",
+    "FN issuer_address='Josef-Drub-Gasse 444, 34874 Bremervörde'",
+    "FN recipient_name='Löchel'"
+   ]
+  ],
+  [
+   "inv-0005",
+   9,
+   [
+    "FP issuer_name='Trommler KGaA'",
+    "FP recipient_name='Cengiz-Beckmann-Ring 48'",
+    "FP net_total='3.294,40 EUR'",
+    "FP gross_total='3.818,80 EUR'",
+    "FN issuer_name='Kuhl Steckel KGaA'",
+    "FN recipient_name='Trommler KGaA'"
+   ]
+  ],
+  [
+   "inv-0003",
+   8,
+   [
+    "FP recipient_name='Nohlmans'",
+    "FP recipient_address='Natascha-Dörschner-Platz 269, 69784 Tecklenburg'",
+    "FP net_total='504,80 €'",
+    "FP payment_terms='zahlbar innerhalb 16.11.2026'",
+    "FN recipient_name='Drewes'",
+    "FN recipient_address='Dowergring 3-8, 48281 Soltau'"
+   ]
+  ],
+  [
+   "inv-0004",
+   6,
+   [
+    "FP recipient_name='Schlosser'",
+    "FP recipient_address='Peter-Michael-Wiek-Platz 9, 70154 Bayreuth'",
+    "FP net_total='456,96 €'",
+    "FN recipient_name='Rosenow AG'",
+    "FN recipient_address='Bohnbachallee 927, 48963 Warendorf'",
+    "FN net_total='384.00'"
+   ]
+  ]
+ ]
+}
