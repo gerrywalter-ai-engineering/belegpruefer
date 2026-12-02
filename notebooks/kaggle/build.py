@@ -47,7 +47,8 @@ RUN = "\n".join([
     "ocr = os.environ['BELEGPRUEFER_OCR']",
     "variant = '' if ocr != 'none' else '--variant digital'  # without OCR, scanned invoices are skipped",
     "print('OCR engine:', ocr)",
-    "!python -m belegpruefer.evals.run --extractor llm --profile offline --split dev --limit 40 {variant} "
+    "if ocr != 'none':  # the German digital-only run is already in the README; rerun it only with OCR",
+    "    !python -m belegpruefer.evals.run --extractor llm --profile offline --split dev --limit 40 "
     "--name kaggle_offline_7b_dev40_{ocr}",
     "!python -m belegpruefer.evals.run --extractor llm --profile offline --data data_en --split dev --limit 40 "
     "{variant} --name kaggle_offline_7b_en_dev40_{ocr}",
