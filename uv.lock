@@ -119,6 +119,7 @@ source = { editable = "." }
 dependencies = [
     { name = "faker" },
     { name = "fastapi" },
+    { name = "pillow" },
     { name = "pydantic" },
     { name = "pymupdf" },
     { name = "python-dotenv" },
@@ -153,6 +154,7 @@ requires-dist = [
     { name = "faker", specifier = ">=26.0" },
     { name = "fastapi", specifier = ">=0.115" },
     { name = "matplotlib", marker = "extra == 'plots'", specifier = ">=3.8" },
+    { name = "pillow", specifier = ">=10.0" },
     { name = "pydantic", specifier = ">=2.7" },
     { name = "pymupdf", specifier = ">=1.24" },
     { name = "python-dotenv", specifier = ">=1.0" },
