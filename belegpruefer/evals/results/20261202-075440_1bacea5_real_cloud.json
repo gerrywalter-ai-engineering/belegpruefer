@@ -1,0 +1,302 @@
+{
+ "meta": {
+  "extractor": "llm",
+  "profile": "cloud",
+  "split": "all",
+  "commit": "1bacea5",
+  "prompt_hash": "2d58ee30fad4",
+  "seconds": 433.9,
+  "options": {
+   "verifier": true,
+   "retry": true,
+   "model_risks": true,
+   "seller_check": true,
+   "tau": 0.7
+  },
+  "errors": []
+ },
+ "metrics": {
+  "all": {
+   "docs": 41,
+   "field_precision": 0.7997,
+   "field_recall": 0.8857,
+   "field_f1": 0.8405,
+   "evidence_precision": 0.9538,
+   "hallucination_rate": 0.1911,
+   "review_share": 0.0031,
+   "rejected_claims": 39,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.03205,
+   "cost_usd_per_doc": 0.000782,
+   "latency_ms_p50": 10485,
+   "latency_ms_p95": 13921,
+   "ece": 0.121
+  },
+  "invoice": {
+   "docs": 41,
+   "field_precision": 0.7997,
+   "field_recall": 0.8857,
+   "field_f1": 0.8405,
+   "evidence_precision": 0.9538,
+   "hallucination_rate": 0.1911,
+   "review_share": 0.0031,
+   "rejected_claims": 39,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.03205,
+   "cost_usd_per_doc": 0.000782,
+   "latency_ms_p50": 10485,
+   "latency_ms_p95": 13921,
+   "ece": 0.121,
+   "error_detection_recall": 0.0,
+   "error_false_alarms": 40
+  },
+  "contract": {
+   "docs": 0,
+   "field_precision": 0.0,
+   "field_recall": 0.0,
+   "field_f1": 0.0,
+   "evidence_precision": 0.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 0.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0,
+   "risk_recall": 0.0,
+   "risk_false_alarms": 0
+  },
+  "invoice_digital": {
+   "docs": 0,
+   "field_precision": 0.0,
+   "field_recall": 0.0,
+   "field_f1": 0.0,
+   "evidence_precision": 0.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 0.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0
+  },
+  "invoice_scan": {
+   "docs": 0,
+   "field_precision": 0.0,
+   "field_recall": 0.0,
+   "field_f1": 0.0,
+   "evidence_precision": 0.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 0.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0
+  },
+  "per_field_f1": {
+   "currency": 0.949,
+   "gross_total": 0.868,
+   "iban": 0.87,
+   "invoice_date": 0.892,
+   "invoice_number": 0.974,
+   "issuer_address": 0.935,
+   "issuer_name": 0.875,
+   "issuer_tax_number": 0.889,
+   "issuer_vat_id": 0.959,
+   "line_item_net": 0.8,
+   "net_total": 0.907,
+   "payment_terms": 0.0,
+   "recipient_address": 0.835,
+   "recipient_name": 0.889,
+   "service_date": 0.721,
+   "vat_amount": 0.907,
+   "vat_rate": 0.582
+  }
+ },
+ "worst": [
+  [
+   "real-0020",
+   12,
+   [
+    "FP recipient_name='Lieferant GmbH'",
+    "FP recipient_address='Lieferantenstraße 20 | 80333 München'",
+    "FP issuer_name='Hans Muster'",
+    "FP issuer_address='Kundenstraße 15 | 69876 Frankfurt'",
+    "FP line_item_net='12,00'",
+    "FP vat_rate='19'"
+   ]
+  ],
+  [
+   "real-0022",
+   12,
+   [
+    "FP service_date='01.09.2013 - 30.09.2013'",
+    "FP issuer_name='KOSTENLIEFERANT GMBH'",
+    "FP issuer_vat_id='DE123456789'",
+    "FP vat_rate='19'",
+    "FP payment_terms='2% bei Zahlung innerhalb 10 Tagen nach Rechnungsdatum'",
+    "FN issuer_name='MUSTERLIEFERANT GMBH'"
+   ]
+  ],
+  [
+   "real-0023",
+   12,
+   [
+    "FP invoice_date='19.05.2014'",
+    "FP recipient_name='Bei Spiel GmbH'",
+    "FP recipient_address='Ecke 12, 12345 Stadthausen'",
+    "FP issuer_vat_id='DE136695976'",
+    "FP issuer_name='Max Mustermann'",
+    "FP line_item_net='316,00 €'"
+   ]
+  ],
+  [
+   "real-0024",
+   12,
+   [
+    "FP invoice_date='22.05.2014'",
+    "FP recipient_name='Bei Spiel GmbH'",
+    "FP recipient_address='Ecke 12, 12345 Stadthausen'",
+    "FP issuer_name='Max Mustermann'",
+    "FP line_item_net='160,00 €'",
+    "FP line_item_net='316,00 €'"
+   ]
+  ],
+  [
+   "real-0019",
+   11,
+   [
+    "FP invoice_number='00.123.456.7'",
+    "FP invoice_date='11. März 2014'",
+    "FP service_date='01.04.2014 - 30.06.2014'",
+    "FP line_item_net='220,00 €'",
+    "FP net_total='440,00 €'",
+    "FP gross_total='440,00 €'"
+   ]
+  ],
+  [
+   "real-0016",
+   10,
+   [
+    "FP recipient_name='Lieferant GmbH'",
+    "FP recipient_address='Lieferantenstraße 20, 80333 München'",
+    "FP issuer_name='Hans Muster'",
+    "FP issuer_address='Kundenstraße 15, 69876 Frankfurt'",
+    "FP payment_terms='Zahlbar innerhalb 30 Tagen netto bis 04.04.2013, 3% Skonto innerhalb 10 Tagen bis 15.03.2013'",
+    "FN issuer_name='Lieferant GmbH'"
+   ]
+  ],
+  [
+   "real-0025",
+   9,
+   [
+    "FP line_item_net='160,00 €'",
+    "FP line_item_net='316,00 €'",
+    "FP line_item_net='20,00 €'",
+    "FP vat_rate='19'",
+    "FN service_date='2014-07-03'",
+    "FN vat_amount='75.04'"
+   ]
+  ],
+  [
+   "real-0029",
+   9,
+   [
+    "FP service_date='16/11/2017'",
+    "FP vat_rate='20,0'",
+    "FP payment_terms='Paiement immédiat'",
+    "FN net_total='218.48'",
+    "FN vat_amount='14.99'",
+    "FN gross_total='233.47'"
+   ]
+  ],
+  [
+   "real-0012",
+   6,
+   [
+    "FP vat_rate='19'",
+    "FN net_total='-7.67'",
+    "FN vat_amount='-1.12'",
+    "FN gross_total='-8.79'",
+    "FN line_item_net='-5.00'",
+    "FN line_item_net='-2.90'"
+   ]
+  ],
+  [
+   "real-0017",
+   6,
+   [
+    "FP recipient_name='MUSTER-KUNDE GMBH'",
+    "FN net_total='-7.67'",
+    "FN vat_amount='-1.12'",
+    "FN gross_total='-8.79'",
+    "FN line_item_net='-5.00'",
+    "FN line_item_net='-2.90'"
+   ]
+  ],
+  [
+   "real-0026",
+   6,
+   [
+    "FP net_total='358,00 €'",
+    "FP vat_rate='19'",
+    "FP vat_amount='48,82 €'",
+    "FP gross_total='406,82 €'",
+    "FP payment_terms='Bitte überweisen Sie bis zum 04.07.2015.'",
+    "FN recipient_address='Bahnstr. 42, 88802 Spielkreis'"
+   ]
+  ],
+  [
+   "real-0027",
+   6,
+   [
+    "FP invoice_date='08.10.2015'",
+    "FP service_date='07.10.2015'",
+    "FP vat_rate='7'",
+    "FP currency='€'",
+    "FP payment_terms='Bitte überweisen Sie bis zum 29.10.2015.'",
+    "FN recipient_address='Bahnstr. 42, 88802 Spielkreis'"
+   ]
+  ],
+  [
+   "real-0018",
+   5,
+   [
+    "FP invoice_date='24. Januar 2014'",
+    "FP service_date='06.12.2013 bis zum 06.12.2014'",
+    "FN service_date='2014-12-06'",
+    "FN iban='DE75123456780000001234'",
+    "FN line_item_net='0.00'"
+   ]
+  ],
+  [
+   "real-0031",
+   5,
+   [
+    "FP line_item_net='81,90 €'",
+    "FP line_item_net='48,00 €'",
+    "FP line_item_net='495,00 €'",
+    "FP vat_rate='20,0'",
+    "FP payment_terms=\"30% d'acompte, solde à 30 j\""
+   ]
+  ],
+  [
+   "real-0032",
+   5,
+   [
+    "FP invoice_date='11/03/2017'",
+    "FP line_item_net='32.76 €'",
+    "FP line_item_net='64.00 €'",
+    "FP line_item_net='1,980.00 €'",
+    "FP payment_terms='30% advance payment, balance at 30 days'"
+   ]
+  ]
+ ]
+}

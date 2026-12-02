@@ -75,6 +75,7 @@ def run(
 
         llm = GatewayLLM(profile)
     scores: list[DocScore] = []
+    predictions: list[dict[str, Any]] = []
     errors: list[str] = []
     for n, item in enumerate(items, 1):
         try:
@@ -95,12 +96,13 @@ def run(
             res.fields = []
         s = score(item.gt, res)
         scores.append(s)
+        predictions.append({"id": item.id, "result": res.model_dump(mode="json", exclude={"calls"})})
         if progress:
             print(
                 f"[{n}/{len(items)}] {item.id} tp={s.tp} fp={s.fp} fn={s.fn} cost=${s.cost_usd:.5f} {s.latency_ms} ms",
                 flush=True,
             )
-    return scores, {"errors": errors}
+    return scores, {"errors": errors, "predictions": predictions}
 
 
 def report(name: str, scores: list[DocScore], meta: dict[str, Any]) -> Path:
@@ -111,6 +113,7 @@ def report(name: str, scores: list[DocScore], meta: dict[str, Any]) -> Path:
     payload = {
         "meta": meta,
         "metrics": agg,
+        "predictions": meta.pop("predictions", []),
         "worst": [[s.id, s.fp + s.fn, s.misses[:6]] for s in sorted(scores, key=lambda s: -(s.fp + s.fn))[:15]],
     }
     base.with_suffix(".json").write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding="utf-8")

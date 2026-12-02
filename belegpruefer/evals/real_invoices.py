@@ -222,7 +222,7 @@ def ground_truth(pdf: Path, doc_id: str, layout: str) -> GroundTruth | None:
         layout=layout,
         fields=fields,
         variant="real",
-        meta={"source": "ZUGFeRD corpus", "file": pdf.name},
+        meta={"source": "ZUGFeRD corpus", "file": pdf.name, "partial": True},
     )
 
 

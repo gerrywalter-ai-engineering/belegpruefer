@@ -1,0 +1,299 @@
+{
+ "meta": {
+  "extractor": "llm",
+  "profile": "cloud",
+  "split": "dev",
+  "commit": "1bacea5",
+  "prompt_hash": "2d58ee30fad4",
+  "seconds": 1453.5,
+  "options": {
+   "verifier": true,
+   "retry": true,
+   "model_risks": true,
+   "seller_check": true,
+   "tau": 0.7
+  },
+  "errors": []
+ },
+ "metrics": {
+  "all": {
+   "docs": 139,
+   "field_precision": 0.9828,
+   "field_recall": 0.9358,
+   "field_f1": 0.9587,
+   "evidence_precision": 0.9896,
+   "hallucination_rate": 0.0102,
+   "review_share": 0.0,
+   "rejected_claims": 35,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.09065,
+   "cost_usd_per_doc": 0.000652,
+   "latency_ms_p50": 9108,
+   "latency_ms_p95": 18625,
+   "ece": 0.0501
+  },
+  "invoice": {
+   "docs": 104,
+   "field_precision": 0.9782,
+   "field_recall": 0.927,
+   "field_f1": 0.9519,
+   "evidence_precision": 0.9982,
+   "hallucination_rate": 0.0129,
+   "review_share": 0.0,
+   "rejected_claims": 6,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.05508,
+   "cost_usd_per_doc": 0.00053,
+   "latency_ms_p50": 8734,
+   "latency_ms_p95": 10952,
+   "ece": 0.0413,
+   "error_detection_recall": 0.9688,
+   "error_false_alarms": 0
+  },
+  "contract": {
+   "docs": 35,
+   "field_precision": 1.0,
+   "field_recall": 0.9698,
+   "field_f1": 0.9847,
+   "evidence_precision": 0.9578,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 29,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.03558,
+   "cost_usd_per_doc": 0.001016,
+   "latency_ms_p50": 10906,
+   "latency_ms_p95": 20766,
+   "ece": 0.0833,
+   "risk_recall": 1.0,
+   "risk_false_alarms": 2
+  },
+  "invoice_digital": {
+   "docs": 90,
+   "field_precision": 0.9831,
+   "field_recall": 0.94,
+   "field_f1": 0.9611,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0128,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.04678,
+   "cost_usd_per_doc": 0.00052,
+   "latency_ms_p50": 8781,
+   "latency_ms_p95": 11843,
+   "ece": 0.0458
+  },
+  "invoice_scan": {
+   "docs": 14,
+   "field_precision": 0.945,
+   "field_recall": 0.8443,
+   "field_f1": 0.8918,
+   "evidence_precision": 0.9854,
+   "hallucination_rate": 0.0138,
+   "review_share": 0.0,
+   "rejected_claims": 6,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0.0083,
+   "cost_usd_per_doc": 0.000593,
+   "latency_ms_p50": 8734,
+   "latency_ms_p95": 10906,
+   "ece": 0.02
+  },
+  "per_field_f1": {
+   "auto_renewal": 1.0,
+   "contract_start": 1.0,
+   "currency": 0.844,
+   "dpa_present": 1.0,
+   "gross_total": 1.0,
+   "iban": 1.0,
+   "invoice_date": 1.0,
+   "invoice_number": 1.0,
+   "issuer_address": 0.906,
+   "issuer_name": 0.99,
+   "issuer_tax_number": 1.0,
+   "issuer_vat_id": 1.0,
+   "jurisdiction": 1.0,
+   "liability_cap": 1.0,
+   "line_item_net": 0.971,
+   "minimum_term": 1.0,
+   "net_total": 0.995,
+   "notice_period": 1.0,
+   "party": 0.889,
+   "payment_terms": 0.937,
+   "price_adjustment_clause": 1.0,
+   "price_amount": 1.0,
+   "price_interval": 1.0,
+   "recipient_address": 0.57,
+   "recipient_name": 0.913,
+   "renewal_period": 1.0,
+   "service_date": 1.0,
+   "term": 1.0,
+   "vat_amount": 1.0,
+   "vat_rate": 1.0
+  }
+ },
+ "worst": [
+  [
+   "inv-0087",
+   7,
+   [
+    "FP recipient_address='Ernst-August-Aumann-Allee802, 88425Wolgast'",
+    "FP payment_terms='30Tagenetto.'",
+    "FN issuer_address='Ernst-August-Aumann-Allee 802, 88425 Wolgast'",
+    "FN recipient_address='Lorchring 24, 78507 Kelheim'",
+    "FN net_total='210.00'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0120",
+   7,
+   [
+    "FP issuer_name='LorchGbR'",
+    "FP payment_terms='30Tagenetto.'",
+    "FN issuer_name='Zahn'",
+    "FN recipient_name='Lorch GbR'",
+    "FN recipient_address='Gordon-Sauer-Ring 5, 20259 Schwäbisch Hall'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0011",
+   6,
+   [
+    "FN recipient_name='Kabus'",
+    "FN recipient_address='Philomena-Heß-Platz 1/2, 55698 Kusel'",
+    "FN line_item_net='420.00'",
+    "FN line_item_net='680.00'",
+    "FN line_item_net='650.00'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0010",
+   5,
+   [
+    "FN recipient_name='Förster'",
+    "FN recipient_address='Zenta-Gierschner-Straße 2, 63421 Bad Kissingen'",
+    "FN line_item_net='420.00'",
+    "FN line_item_net='1440.00'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0016",
+   5,
+   [
+    "FP recipient_address='Melissa-Mosemann-Platz 6, 16272 Griesbach Rottal'",
+    "FP issuer_address='Wesackstraße 7/5, 70805 Stadtroda'",
+    "FN issuer_address='Melissa-Mosemann-Platz 6, 16272 Griesbach Rottal'",
+    "FN recipient_address='Wesackstraße 7/5, 70805 Stadtroda'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0064",
+   5,
+   [
+    "FN recipient_name='Beckmann e.V.'",
+    "FN recipient_address='Ilias-Haering-Gasse 19, 90306 Genthin'",
+    "FN line_item_net='1800.00'",
+    "FN line_item_net='1440.00'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0072",
+   5,
+   [
+    "FP line_item_net='720,00EUR'",
+    "FN recipient_name='Meister Roht KG'",
+    "FN recipient_address='Andres-Cichorius-Ring 69, 04661 Riesa'",
+    "FN currency='EUR'",
+    "FN payment_terms='Zahlbar innerhalb von 14 Tagen ohne Abzug.'"
+   ]
+  ],
+  [
+   "inv-0124",
+   5,
+   [
+    "FP recipient_address='Karl-Otto-Wieloch-Straße 7-1, 28326 Siegen'",
+    "FP issuer_address='Birgitta-Röhricht-Platz 10, 88143 Freudenstadt'",
+    "FN issuer_address='Karl-Otto-Wieloch-Straße 7-1, 28326 Siegen'",
+    "FN recipient_address='Birgitta-Röhricht-Platz 10, 88143 Freudenstadt'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0004",
+   4,
+   [
+    "FP recipient_address='Peter-Michael-Wiek-Platz 9, 70154 Bayreuth'",
+    "FP issuer_address='Bohnbachallee 927, 48963 Warendorf'",
+    "FN issuer_address='Peter-Michael-Wiek-Platz 9, 70154 Bayreuth'",
+    "FN recipient_address='Bohnbachallee 927, 48963 Warendorf'"
+   ]
+  ],
+  [
+   "inv-0013",
+   4,
+   [
+    "FP recipient_address='Margrafstraße 2872, 89513 Garmisch-Partenkirchen'",
+    "FP issuer_address='Willibald-Schmidt-Gasse 46-79, 63201 Füssen'",
+    "FN issuer_address='Margrafstraße 2872, 89513 Garmisch-Partenkirchen'",
+    "FN recipient_address='Willibald-Schmidt-Gasse 46-79, 63201 Füssen'"
+   ]
+  ],
+  [
+   "inv-0017",
+   4,
+   [
+    "FN recipient_name='Hertrampf'",
+    "FN recipient_address='Edeltraud-auch Schlauchin-Allee 52, 90496 Weimar'",
+    "FN line_item_net='1440.00'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0021",
+   4,
+   [
+    "FP recipient_address='Biengasse3/8, 09477Hunfeld'",
+    "FN issuer_address='Biengasse 3/8, 09477 Hünfeld'",
+    "FN recipient_address='Marie-Bolzmann-Straße 11-39, 94131 Schlüchtern'",
+    "FN currency='EUR'"
+   ]
+  ],
+  [
+   "inv-0025",
+   4,
+   [
+    "FP recipient_address='Hans-H.-Pohl-Ring 47-50, 47710 Wanzleben'",
+    "FP issuer_address='Davidsplatz 27, 74846 Nabburg'",
+    "FN issuer_address='Hans-H.-Pohl-Ring 47-50, 47710 Wanzleben'",
+    "FN recipient_address='Davidsplatz 27, 74846 Nabburg'"
+   ]
+  ],
+  [
+   "inv-0027",
+   4,
+   [
+    "FP payment_terms='30Tagenetto.'",
+    "FN recipient_address='Schomberweg 28-40, 31611 Eggenfelden'",
+    "FN currency='EUR'",
+    "FN payment_terms='Zahlungsziel: 30 Tage netto.'"
+   ]
+  ],
+  [
+   "inv-0028",
+   4,
+   [
+    "FP recipient_address='Marten-Blümel-Ring 35/46, 92221 Schweinfurt'",
+    "FP issuer_address='Hinrich-Misicher-Allee 8/5, 74821 Ilmenau'",
+    "FN issuer_address='Marten-Blümel-Ring 35/46, 92221 Schweinfurt'",
+    "FN recipient_address='Hinrich-Misicher-Allee 8/5, 74821 Ilmenau'"
+   ]
+  ]
+ ]
+}

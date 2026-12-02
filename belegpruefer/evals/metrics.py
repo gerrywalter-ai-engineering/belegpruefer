@@ -79,6 +79,10 @@ def score(gt: GroundTruth, res: DocumentResult) -> DocScore:
         latency_ms=res.latency_ms,
     )
     shown: list[ExtractedField] = [f for f in res.fields if f.shown] if s.classified_ok else []
+    if gt.meta.get("partial"):
+        # Partial ground truth (real documents): only fields the ground truth knows are scored.
+        known = {g.name for g in gt.fields}
+        shown = [f for f in shown if f.name in known]
     s.rejected = sum(1 for f in res.fields if f.status == "rejected")
     s.review = sum(1 for f in shown if f.status == "unverified")
     unmatched_gt = list(gt.fields)

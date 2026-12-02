@@ -76,6 +76,7 @@ def process_parsed(
     if doc_type == "invoice":
         if opts.seller_check:
             roles.fix_roles(doc, result.fields)
+            roles.fix_recipient_address(doc, result.fields)
         result.findings = rules.check_invoice(result.fields, registry=registry, doc_id=doc_id)
     else:
         result.findings = rules.check_contract(result.fields, today=opts.today)

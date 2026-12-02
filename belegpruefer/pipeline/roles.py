@@ -82,3 +82,82 @@ def fix_roles(doc: ParsedDocument, fields: list[ExtractedField]) -> bool:
             if f is not None:
                 f.note = (f.note + "; " if f.note else "") + "seller/recipient corrected by the seller check"
     return True
+
+
+POSTCODE_CITY = re.compile(r"^\s*(D-)?\d{4,5}\s+\S")
+
+
+def recipient_address_from_layout(doc: ParsedDocument, recipient_name: str) -> tuple[str, list[int]] | None:
+    """Window address (DIN 5008): street and 'postcode city' are the lines right under the recipient
+    name, in the same column. Returns (address, block ids) or None."""
+    markers = [b.id for b in doc.blocks if SELLER_MARKERS.search(b.text)]
+    occ = [o for o in _occurrences(doc, recipient_name) if not any(abs(o - m) <= NEAR for m in markers)]
+    for o in occ:
+        name_block = doc.blocks[o]
+        below = [
+            b
+            for b in doc.blocks[o + 1 : o + 6]
+            if b.page == name_block.page
+            and abs(b.bbox[0] - name_block.bbox[0]) < 25
+            and 0 < b.bbox[1] - name_block.bbox[1] < 60
+        ]
+        for i, b in enumerate(below[:3]):
+            if POSTCODE_CITY.match(b.text) and i >= 1:
+                street = below[i - 1]
+                return f"{street.text}, {b.text}", [street.id, b.id]
+    return None
+
+
+def fix_recipient_address(doc: ParsedDocument, fields: list[ExtractedField]) -> bool:
+    """Replace or fill the recipient address with the lines under the recipient name, when the model
+    returned none or an address that does not sit there (typically the seller's address from the footer)."""
+    from belegpruefer.schemas import Evidence, FieldStatus
+
+    recipient = _field(fields, "recipient_name")
+    if recipient is None or not recipient.value:
+        return False
+    found = recipient_address_from_layout(doc, recipient.value)
+    if found is None:
+        return False
+    address, ids = found
+    current = next((f for f in fields if f.name == "recipient_address"), None)
+    if current is not None and current.shown and current.value:
+        if fuzz.token_set_ratio(_plain_words(current.value), _plain_words(address)) >= 85:
+            return False  # already the address under the recipient name
+        issuer_addr = _field(fields, "issuer_address")
+        is_seller_address = bool(
+            issuer_addr is not None
+            and issuer_addr.value
+            and fuzz.token_set_ratio(_plain_words(current.value), _plain_words(issuer_addr.value)) >= 85
+        )
+        if not is_seller_address:
+            return False  # a different plausible address (e.g. invoice vs. delivery address): keep it
+    blocks = [doc.blocks[i] for i in ids]
+    ev = Evidence(
+        page=blocks[0].page,
+        quote=" / ".join(b.text for b in blocks),
+        bbox=(
+            min(b.bbox[0] for b in blocks),
+            min(b.bbox[1] for b in blocks),
+            max(b.bbox[2] for b in blocks),
+            max(b.bbox[3] for b in blocks),
+        ),
+    )
+    new = ExtractedField(
+        name="recipient_address",
+        value=address,
+        evidence=[ev],
+        confidence=0.8,
+        status=FieldStatus.VERIFIED,
+        note="taken from the lines under the recipient name",
+    )
+    if current is not None:
+        fields[fields.index(current)] = new
+    else:
+        fields.append(new)
+    return True
+
+
+def _plain_words(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s.lower())
+    return re.sub(r"[^a-z0-9 ]", " ", "".join(c for c in s if not unicodedata.combining(c)))
