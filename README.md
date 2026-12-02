@@ -1,17 +1,17 @@
 # Belegprüfer
 
-Rechnungs- und Vertragsanalyse mit **belegbaren Aussagen**: Jedes extrahierte Feld zeigt auf eine verifizierte Stelle im PDF (Seite + Bounding Box). Feste Prüfregeln (Summen, Pflichtangaben nach §14 UStG, IBAN, doppelte Rechnungen) und ein eigenes Eval-Set machen die Qualität messbar.
+Invoice and contract analysis with **verifiable claims**: every extracted field points to a verified location in the PDF (page + bounding box). Fixed validation rules (totals, mandatory invoice details under §14 of the German VAT Act, IBAN, duplicate invoices) and a dedicated eval set make quality measurable.
 
-**Modelle:** online OpenAI (eigener API-Key), Fallback über OpenRouter; komplett offline mit Ollama und lizard-llm, damit vertrauliche Dokumente den Rechner nicht verlassen. Nutzt das `llm_gateway` aus [TicketPilot](https://github.com/gerrywalter-ai-engineering/ticketpilot).
+**Models:** online via OpenAI (your own API key) with OpenRouter as fallback; fully offline with Ollama and lizard-llm, so confidential documents never leave the machine. Uses the `llm_gateway` from [TicketPilot](https://github.com/gerrywalter-ai-engineering/ticketpilot).
 
-> Status: **Planungsphase.** Es gibt noch keinen Code.
+> Status: **planning phase.** There is no code yet.
 
-## Dokumente
-- [spec.md](spec.md): Ziele, Schemas, Architektur, LLM-Gateway, Eval-Plan, Risiken
-- [phasenplan.md](phasenplan.md): 6 Wochen in 7 Phasen mit Gates
+## Documents
+- [spec.md](spec.md): goals, schemas, architecture, LLM gateway, eval plan, risks (German)
+- [phasenplan.md](phasenplan.md): 6 weeks in 7 phases with gates (German)
 
-## Kernpunkte
-- Grounding-Verifier: Aussagen ohne gültigen Beleg werden verworfen
-- Eval-Set mit 200 Dokumenten (synthetisch + echt), Held-out-Test
-- Provider-Matrix mit Pareto-Plot Kosten × Genauigkeit
-- Review-Queue für unsichere Felder
+## Key points
+- Grounding verifier: claims without valid evidence are discarded
+- Eval set of 200 documents (synthetic + real), held-out test split
+- Provider matrix with a Pareto plot of cost × accuracy
+- Review queue for uncertain fields
