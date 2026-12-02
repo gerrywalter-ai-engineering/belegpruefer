@@ -1,0 +1,199 @@
+{
+ "meta": {
+  "extractor": "oracle",
+  "profile": "-",
+  "split": "all",
+  "commit": "007f7b8",
+  "prompt_hash": "2d58ee30fad4",
+  "seconds": 0.0,
+  "options": {
+   "verifier": true,
+   "retry": true,
+   "model_risks": true,
+   "seller_check": true,
+   "tau": 0.7
+  },
+  "errors": []
+ },
+ "metrics": {
+  "all": {
+   "docs": 41,
+   "field_precision": 1.0,
+   "field_recall": 1.0,
+   "field_f1": 1.0,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0
+  },
+  "invoice": {
+   "docs": 41,
+   "field_precision": 1.0,
+   "field_recall": 1.0,
+   "field_f1": 1.0,
+   "evidence_precision": 1.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 1.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0,
+   "error_detection_recall": 0.0,
+   "error_false_alarms": 25
+  },
+  "contract": {
+   "docs": 0,
+   "field_precision": 0.0,
+   "field_recall": 0.0,
+   "field_f1": 0.0,
+   "evidence_precision": 0.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 0.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0,
+   "risk_recall": 0.0,
+   "risk_false_alarms": 0
+  },
+  "invoice_digital": {
+   "docs": 0,
+   "field_precision": 0.0,
+   "field_recall": 0.0,
+   "field_f1": 0.0,
+   "evidence_precision": 0.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 0.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0
+  },
+  "invoice_scan": {
+   "docs": 0,
+   "field_precision": 0.0,
+   "field_recall": 0.0,
+   "field_f1": 0.0,
+   "evidence_precision": 0.0,
+   "hallucination_rate": 0.0,
+   "review_share": 0.0,
+   "rejected_claims": 0,
+   "classification_accuracy": 0.0,
+   "cost_usd_total": 0,
+   "cost_usd_per_doc": 0.0,
+   "latency_ms_p50": 0,
+   "latency_ms_p95": 0,
+   "ece": 0.0
+  },
+  "per_field_f1": {
+   "currency": 1.0,
+   "gross_total": 1.0,
+   "iban": 1.0,
+   "invoice_date": 1.0,
+   "invoice_number": 1.0,
+   "issuer_address": 1.0,
+   "issuer_name": 1.0,
+   "issuer_tax_number": 1.0,
+   "issuer_vat_id": 1.0,
+   "line_item_net": 1.0,
+   "net_total": 1.0,
+   "recipient_address": 1.0,
+   "recipient_name": 1.0,
+   "service_date": 1.0,
+   "vat_amount": 1.0,
+   "vat_rate": 1.0
+  }
+ },
+ "worst": [
+  [
+   "real-0000",
+   0,
+   []
+  ],
+  [
+   "real-0001",
+   0,
+   []
+  ],
+  [
+   "real-0002",
+   0,
+   []
+  ],
+  [
+   "real-0003",
+   0,
+   []
+  ],
+  [
+   "real-0004",
+   0,
+   []
+  ],
+  [
+   "real-0005",
+   0,
+   []
+  ],
+  [
+   "real-0006",
+   0,
+   []
+  ],
+  [
+   "real-0007",
+   0,
+   []
+  ],
+  [
+   "real-0008",
+   0,
+   []
+  ],
+  [
+   "real-0009",
+   0,
+   []
+  ],
+  [
+   "real-0010",
+   0,
+   []
+  ],
+  [
+   "real-0011",
+   0,
+   []
+  ],
+  [
+   "real-0012",
+   0,
+   []
+  ],
+  [
+   "real-0013",
+   0,
+   []
+  ],
+  [
+   "real-0014",
+   0,
+   []
+  ]
+ ]
+}

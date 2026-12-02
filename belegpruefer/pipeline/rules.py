@@ -20,12 +20,14 @@ GERMAN_VAT_RATES = {Decimal("0"), Decimal("7"), Decimal("19")}
 
 MANDATORY_INVOICE = (
     "invoice_number", "invoice_date", "issuer_name", "issuer_address", "recipient_name",
-    "recipient_address", "net_total", "vat_rate", "vat_amount", "gross_total",
+    "recipient_address", "net_total", "vat_amount", "gross_total",
 )  # fmt: skip
 
 VAT_ID_PATTERNS = {
     "DE": r"DE\d{9}", "AT": r"ATU\d{8}", "NL": r"NL\d{9}B\d{2}", "FR": r"FR[0-9A-Z]{2}\d{9}",
     "IT": r"IT\d{11}", "ES": r"ES[0-9A-Z]\d{7}[0-9A-Z]", "BE": r"BE0?\d{9,10}", "PL": r"PL\d{10}",
+    "GB": r"GB(\d{9}|\d{12}|GD\d{3}|HA\d{3})", "CH": r"CHE\d{9}(MWST|TVA|IVA)?", "LU": r"LU\d{8}",
+    "DK": r"DK\d{8}", "SE": r"SE\d{12}", "CZ": r"CZ\d{8,10}",
 }  # fmt: skip
 
 
@@ -40,7 +42,9 @@ def iban_valid(iban: str) -> bool:
 def vat_id_valid(vat_id: str) -> bool:
     s = re.sub(r"[\s.\-]", "", vat_id).upper()
     pattern = VAT_ID_PATTERNS.get(s[:2])
-    return bool(pattern and re.fullmatch(pattern, s))
+    if pattern is None:
+        return bool(re.fullmatch(r"[A-Z]{2}[0-9A-Z]{2,13}", s))  # unknown country: only the basic shape
+    return bool(re.fullmatch(pattern, s))
 
 
 @dataclass
@@ -73,7 +77,7 @@ def check_invoice(
     out: list[RuleFinding] = []
     v = {
         name: _value(fields, name)
-        for name in (*MANDATORY_INVOICE, "service_date", "issuer_vat_id", "issuer_tax_number", "iban")
+        for name in (*MANDATORY_INVOICE, "vat_rate", "service_date", "issuer_vat_id", "issuer_tax_number", "iban")
     }
     for name in MANDATORY_INVOICE:
         if not v[name]:
@@ -86,12 +90,24 @@ def check_invoice(
                 )
             )
     if not v["service_date"]:
+        # Often omitted in practice when it equals the invoice date; worth a check, not an alarm.
         out.append(
             RuleFinding(
                 code="missing_service_date",
-                severity="error",
-                message="No date of supply or service period (§14 (4) no. 6 UStG).",
+                severity="warning",
+                message="No date of supply or service period (§14 (4) no. 6 UStG); "
+                "check whether the invoice states that it equals the invoice date.",
                 fields=["service_date"],
+            )
+        )
+    if not v["vat_rate"]:
+        # Invoices with several VAT rates state them per line; a missing single rate is a hint only.
+        out.append(
+            RuleFinding(
+                code="missing_vat_rate",
+                severity="warning" if v["vat_amount"] else "error",
+                message="No single VAT rate found (§14 (4) no. 8 UStG); check the rates per line item.",
+                fields=["vat_rate"],
             )
         )
     if not v["issuer_vat_id"] and not v["issuer_tax_number"]:

@@ -112,7 +112,7 @@ def test_iban(iban: str, ok: bool) -> None:
 
 @pytest.mark.parametrize(
     ("vat", "ok"),
-    [("DE123456789", True), ("ATU12345678", True), ("DE1234", False), ("XX123", False), ("de 123.456.789", True)],
+    [("DE123456789", True), ("ATU12345678", True), ("DE1234", False), ("X1", False), ("de 123.456.789", True)],
 )
 def test_vat_id(vat: str, ok: bool) -> None:
     assert rules.vat_id_valid(vat) is ok
@@ -177,3 +177,22 @@ def test_contract_risks() -> None:
 def test_price_adjustment_with_termination_right_is_fine() -> None:
     clause = "The Provider may adjust the fees once per year; the Customer may terminate within thirty days."
     assert rules.contract_risks(contract(price_adjustment_clause=clause)) == []
+
+
+def test_missing_vat_rate_is_a_warning_when_vat_amount_present() -> None:
+    found = {f.code: f.severity for f in rules.check_invoice(good_invoice(vat_rate=None))}
+    assert found["missing_vat_rate"] == "warning"
+    found = {f.code: f.severity for f in rules.check_invoice(good_invoice(vat_rate=None, vat_amount=None))}
+    assert found["missing_vat_rate"] == "error"
+
+
+def test_missing_service_date_is_a_warning() -> None:
+    found = {f.code: f.severity for f in rules.check_invoice(good_invoice(service_date=None))}
+    assert found["missing_service_date"] == "warning"
+
+
+@pytest.mark.parametrize(
+    ("vat", "ok"), [("GB123456789", True), ("CHE123456789MWST", True), ("NO123456789", True), ("N1", False)]
+)
+def test_more_vat_id_countries(vat: str, ok: bool) -> None:
+    assert rules.vat_id_valid(vat) is ok

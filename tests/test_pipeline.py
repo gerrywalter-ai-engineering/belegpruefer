@@ -151,3 +151,35 @@ def test_budget_guard(tmp_path: Any) -> None:
 def test_prompt_hash_is_stable() -> None:
     assert extraction.prompt_hash() == extraction.prompt_hash()
     assert "{field_guide}" not in extraction.prompt("extract").format(doc_type="invoice", field_guide="x")
+
+
+def test_seller_check_swaps_roles_back() -> None:
+    from belegpruefer.pipeline.roles import fix_roles
+    from belegpruefer.schemas import Block, ExtractedField
+
+    blocks = [
+        Block(id=0, page=1, bbox=(50, 50, 200, 60), text="Muster GmbH"),
+        Block(id=1, page=1, bbox=(400, 50, 545, 60), text="Werner"),
+        Block(id=2, page=1, bbox=(50, 62, 200, 72), text="Hauptstr. 1"),
+        Block(id=3, page=1, bbox=(400, 62, 545, 72), text="Seeweg 2"),
+        Block(id=4, page=1, bbox=(50, 780, 400, 790), text="Werner · Seeweg 2, 12345 Ort"),
+        Block(id=5, page=1, bbox=(50, 792, 400, 802), text="USt-IdNr.: DE123456789"),
+        Block(id=6, page=1, bbox=(50, 804, 400, 814), text="Bankverbindung: IBAN DE89 3704 0044 0532 0130 00"),
+    ]
+    doc = ParsedDocument(blocks=blocks, page_sizes=[(595, 842)], source="text_layer", sha256="x")
+
+    def f(name: str, value: str) -> ExtractedField:
+        return ExtractedField(name=name, value=value, status=FieldStatus.VERIFIED, confidence=0.95)
+
+    fields = [
+        f("issuer_name", "Muster GmbH"),
+        f("issuer_address", "Hauptstr. 1"),
+        f("recipient_name", "Werner"),
+        f("recipient_address", "Seeweg 2"),
+    ]
+    assert fix_roles(doc, fields)
+    got = {x.name: x.value for x in fields}
+    assert got["issuer_name"] == "Werner" and got["recipient_name"] == "Muster GmbH"
+    assert got["issuer_address"] == "Seeweg 2"
+    assert not fix_roles(doc, fields)  # already right: no second swap
+    assert not fix_roles(doc, [f("issuer_name", "Werner")])  # recipient missing

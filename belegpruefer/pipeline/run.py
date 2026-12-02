@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 from belegpruefer.llm import LLMClient
-from belegpruefer.pipeline import extraction, rules
+from belegpruefer.pipeline import extraction, roles, rules
 from belegpruefer.pipeline.grounding import DEFAULT_TAU, accept_unverified, collapse, verify_claim
 from belegpruefer.pipeline.parsing import parse_pdf
 from belegpruefer.schemas import DocumentResult, FieldStatus, ParsedDocument, RiskFlag, fields_for
@@ -30,6 +30,7 @@ class Options:
     tau: float = DEFAULT_TAU
     today: date | None = None
     force_ocr: bool = False
+    seller_check: bool = True
 
 
 def adjust_confidence(result: DocumentResult) -> None:
@@ -73,6 +74,8 @@ def process_parsed(
         fields = [accept_unverified(c, doc) for c in claims]
     result.fields = collapse(fields, fields_for(doc_type))
     if doc_type == "invoice":
+        if opts.seller_check:
+            roles.fix_roles(doc, result.fields)
         result.findings = rules.check_invoice(result.fields, registry=registry, doc_id=doc_id)
     else:
         result.findings = rules.check_contract(result.fields, today=opts.today)

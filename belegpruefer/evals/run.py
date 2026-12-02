@@ -172,6 +172,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--no-verifier", action="store_true")
     ap.add_argument("--no-retry", action="store_true")
     ap.add_argument("--no-model-risks", action="store_true")
+    ap.add_argument("--no-seller-check", action="store_true")
     ap.add_argument("--tau", type=float, default=0.7)
     ap.add_argument("--name", default="")
     a = ap.parse_args(argv)
@@ -179,7 +180,12 @@ def main(argv: list[str] | None = None) -> None:
     if not items:
         sys.exit(f"no documents in {a.data} for split {a.split}; run: python -m belegpruefer.evals.dataset build")
     opts = Options(
-        verifier=not a.no_verifier, retry=not a.no_retry, model_risks=not a.no_model_risks, tau=a.tau, today=TODAY
+        verifier=not a.no_verifier,
+        retry=not a.no_retry,
+        model_risks=not a.no_model_risks,
+        seller_check=not a.no_seller_check,
+        tau=a.tau,
+        today=TODAY,
     )
     started = time.monotonic()
     scores, extra = run(a.extractor, items, profile=a.profile, opts=opts)
@@ -190,7 +196,13 @@ def main(argv: list[str] | None = None) -> None:
         "commit": _commit(),
         "prompt_hash": prompt_hash(),
         "seconds": round(time.monotonic() - started, 1),
-        "options": {"verifier": opts.verifier, "retry": opts.retry, "model_risks": opts.model_risks, "tau": opts.tau},
+        "options": {
+            "verifier": opts.verifier,
+            "retry": opts.retry,
+            "model_risks": opts.model_risks,
+            "seller_check": opts.seller_check,
+            "tau": opts.tau,
+        },
         **extra,
     }
     name = a.name or f"{a.extractor}_{a.profile if a.extractor == 'llm' else ''}_{a.split}".replace("__", "_")

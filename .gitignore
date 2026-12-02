@@ -10,3 +10,4 @@ __pycache__/
 belegpruefer.db
 uploads/
 budget-ledger.json
+data_real/
