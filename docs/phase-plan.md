@@ -54,7 +54,7 @@
 - Done: verifier ablation (cloud and local), retry ablation, gpt-4o-mini vs. gpt-4.1-mini, local Qwen 2.5 1.5B,
   digital vs. scanned invoices. Results: see the README.
 - Open: chaos test with OpenRouter fallback (needs an OpenRouter key), τ sweep, self-consistency,
-  larger offline run on a Kaggle GPU (notebook in `notebooks/kaggle/`).
+  (a 7B offline run on a Kaggle GPU is done: invoice F1 0.87, contract F1 0.98).
 
 ## Phase 5 – Product & operations 🟡
 - Done: FastAPI with the endpoints from spec §8, web UI (upload, document view with highlight boxes

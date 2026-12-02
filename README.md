@@ -68,9 +68,20 @@ With a weak model the verifier does what it is built for: what is shown can be t
 to the right place. The price is recall, because the small model often cites the right value with a
 sloppy quote and the claim is rejected (38 rejected claims on 6 invoices). It does not lower the
 hallucination rate much, because the small model mostly takes real values from the wrong place.
-Larger offline runs (7B on a free Kaggle GPU) are prepared in
-[`notebooks/kaggle/`](notebooks/kaggle/belegpruefer_offline_eval.ipynb); `qwen2.5:3b` on this CPU
-took up to 11 minutes per invoice.
+`qwen2.5:3b` on this CPU took up to 11 minutes per invoice, so larger offline runs go to a free
+Kaggle GPU with the [notebook](notebooks/kaggle/belegpruefer_offline_eval.ipynb):
+
+| `qwen2.5:7b` via Ollama on a Kaggle T4, 40 dev documents (digital only, no OCR on Kaggle) | Result |
+| --- | --- |
+| Field F1 invoices / contracts | 0.868 / **0.980** |
+| Precision · evidence precision | 0.95 · **0.97** |
+| Error-detection recall · contract risk recall | 0.91 · **1.0** |
+| Hallucination rate | 4.0 % |
+| Cost · p95 latency | 0 USD · 145 s (invoices) to 188 s (contracts) |
+
+A 7B model on a free GPU gets contracts as right as `gpt-4o-mini` and invoices within 9 points of
+it, with nothing leaving the machine. It is slow and its invoice recall is lower, which is where the
+cloud model still wins.
 
 ### Experiments (dev split)
 
